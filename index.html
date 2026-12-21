@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>灵感工坊 — 动画与图案 Prompt 互动生成器</title>
+  <title>靈感工坊 — 動畫與圖案 Prompt 互動生成器</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -17,14 +17,12 @@
       --accent-soft: #ededff;
       --accent-text: #ffffff;
       --accent-2: #ff6b6b;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
       --shadow-sm: 0 1px 2px rgba(24, 26, 36, 0.05);
       --shadow-md: 0 8px 24px rgba(24, 26, 36, 0.07);
       --radius: 14px;
       --radius-sm: 10px;
       --radius-pill: 999px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     }
 
     [data-theme="dark"] {
@@ -38,8 +36,6 @@
       --accent-hover: #9092ff;
       --accent-soft: rgba(122, 124, 255, 0.16);
       --accent-text: #ffffff;
-      --success: #22c55e;
-      --success-soft: rgba(34, 197, 94, 0.16);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
@@ -64,12 +60,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(246, 247, 251, 0.86);
+      background: rgba(246, 247, 251, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     [data-theme="dark"] .header {
-      background: rgba(15, 17, 23, 0.86);
+      background: rgba(15, 17, 23, 0.88);
     }
 
     .header-inner {
@@ -117,7 +113,7 @@
       flex-wrap: wrap;
     }
 
-    /* Mode segmented control */
+    /* Mode & UI language segmented control */
     .mode-switch {
       display: inline-flex;
       background: var(--bg-subtle);
@@ -138,10 +134,36 @@
       align-items: center;
       gap: 6px;
       transition: all 0.18s ease;
+      font-family: inherit;
     }
     .mode-btn.active {
       background: var(--bg-elevated);
       color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ui-lang-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+    .ui-lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+    .ui-lang-btn.active {
+      background: var(--accent);
+      color: #fff;
       box-shadow: var(--shadow-sm);
     }
 
@@ -175,16 +197,6 @@
       background: var(--accent-hover);
       border-color: var(--accent-hover);
       color: #fff;
-    }
-    .btn-ghost {
-      background: transparent;
-      border-color: transparent;
-      color: var(--text-muted);
-    }
-    .btn-ghost:hover {
-      background: var(--bg-subtle);
-      border-color: transparent;
-      color: var(--text);
     }
     .btn-icon {
       padding: 8px;
@@ -236,6 +248,7 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
     .card-title-wrap {
       display: flex;
@@ -321,11 +334,11 @@
     /* Option Grid */
     .option-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 9px;
     }
     .option-grid.compact {
-      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     }
 
     .opt-card {
@@ -405,7 +418,7 @@
       border: 1px solid rgba(0, 0, 0, 0.1);
     }
 
-    /* Pills for compact single/multi */
+    /* Pills */
     .pill-group {
       display: flex;
       flex-wrap: wrap;
@@ -447,7 +460,7 @@
       cursor: pointer;
     }
     .slider-val {
-      min-width: 78px;
+      min-width: 84px;
       text-align: center;
       font-size: 12px;
       font-weight: 600;
@@ -595,10 +608,6 @@
       border-top: 1px dashed var(--border);
       margin: 10px 0;
     }
-    .prompt-empty {
-      color: var(--text-muted);
-      font-style: italic;
-    }
 
     .neg-preview {
       margin-top: 10px;
@@ -685,7 +694,6 @@
       color: var(--accent-2);
     }
 
-    /* Search filter inside style card */
     .search-mini {
       border: 1px solid var(--border);
       background: var(--bg);
@@ -724,15 +732,10 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Collapsible animation sections */
-    .anim-only {
-      transition: opacity 0.2s ease;
-    }
     .hidden {
       display: none !important;
     }
 
-    /* Mobile bottom bar */
     .mobile-bar {
       display: none;
     }
@@ -757,7 +760,6 @@
       }
     }
 
-    /* Subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -774,19 +776,23 @@
       <div class="brand">
         <div class="brand-logo">✦</div>
         <div>
-          <h1>灵感工坊 · Prompt 生成器</h1>
-          <p>点选风格、光影与镜头设定，自动生成动画与图案提示词</p>
+          <h1 id="brandTitle">靈感工坊 · Prompt 生成器</h1>
+          <p id="brandSubtitle">點選風格、光影與鏡頭設定，自動生成動畫與圖案提示詞</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <div class="mode-switch" role="tablist" aria-label="生成模式">
-          <button class="mode-btn active" data-mode="pattern" id="modePattern">🎨 图案 / 插画</button>
-          <button class="mode-btn" data-mode="animation" id="modeAnimation">🎬 动画 / 视频</button>
+        <div class="ui-lang-switch" role="group" aria-label="Interface Language">
+          <button class="ui-lang-btn active" data-uilang="zh" id="uiLangZh">繁中</button>
+          <button class="ui-lang-btn" data-uilang="en" id="uiLangEn">EN</button>
         </div>
-        <button class="btn" id="btnRandom" title="随机搭配一组协调的风格">🎲 随机灵感</button>
-        <button class="btn" id="btnReset" title="清空当前选择">↺ 重置</button>
-        <button class="btn btn-icon" id="btnTheme" title="切换深色/浅色主题">🌙</button>
+        <div class="mode-switch" role="tablist" aria-label="Generation Mode">
+          <button class="mode-btn active" data-mode="pattern" id="modePattern">🎨 圖案 / 插畫</button>
+          <button class="mode-btn" data-mode="animation" id="modeAnimation">🎬 動畫 / 影片</button>
+        </div>
+        <button class="btn" id="btnRandom" title="隨機搭配一組協調的風格">🎲 隨機靈感</button>
+        <button class="btn" id="btnReset" title="清空目前選擇">↺ 重置</button>
+        <button class="btn btn-icon" id="btnTheme" title="切換深色/淺色主題">🌙</button>
       </div>
     </div>
   </header>
@@ -798,14 +804,14 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title-wrap">
-            <div class="card-title">1. 你想画什么 / 做什么动画？</div>
-            <span class="card-subtitle">可选填；不填也会先帮你生成风格框架</span>
+            <div class="card-title" id="sec1Title">1. 你想畫什麼 / 做什麼動畫？</div>
+            <span class="card-subtitle" id="sec1Sub">可選填；不填也會先幫你生成風格框架</span>
           </div>
         </div>
         <textarea
           id="subjectInput"
           class="subject-input"
-          placeholder="例如：一只戴着耳机的橘猫在雨夜窗边看霓虹城市；或者：由柠檬、绿叶与小花组成的无缝重复布艺图案..."
+          placeholder="例如：一隻戴著耳機的橘貓在雨夜窗邊看霓虹城市；或者：由檸檬、綠葉與小花組成的無縫重複布藝圖案..."
         ></textarea>
         <div class="presets-row" id="presetsRow"></div>
       </div>
@@ -814,10 +820,10 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title-wrap">
-            <div class="card-title">2. 艺术风格 / 画风</div>
-            <span class="badge badge-accent">可多选融合（建议 1~2 个）</span>
+            <div class="card-title" id="sec2Title">2. 藝術風格 / 畫風</div>
+            <span class="badge badge-accent" id="sec2Badge">可多選融合（建議 1~2 個）</span>
           </div>
-          <input type="text" class="search-mini" id="styleSearch" placeholder="搜索风格..." />
+          <input type="text" class="search-mini" id="styleSearch" placeholder="搜尋風格..." />
         </div>
         <div class="option-grid" id="styleGrid"></div>
       </div>
@@ -826,110 +832,110 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title-wrap">
-            <div class="card-title" id="layoutTitle">3. 构图 / 图案排列方式</div>
-            <span class="badge">单选为主</span>
+            <div class="card-title" id="layoutTitle">3. 構圖 / 圖案排列方式</div>
+            <span class="badge" id="sec3Badge">單選為主</span>
           </div>
         </div>
         <div class="option-grid compact" id="layoutGrid"></div>
       </div>
 
-      <!-- 4. Animation-Only Settings -->
-      <div class="card anim-only hidden" id="animCard">
+      <!-- Animation-Only Settings -->
+      <div class="card hidden" id="animCard">
         <div class="card-header">
           <div class="card-title-wrap">
-            <div class="card-title">🎬 动画专属设定</div>
-            <span class="badge badge-accent">镜头 · 动态 · 帧率质感</span>
+            <div class="card-title" id="animTitle">🎬 動畫專屬設定</div>
+            <span class="badge badge-accent" id="animBadge">鏡頭 · 動態 · 幀率質感</span>
           </div>
         </div>
 
         <div class="param-grid">
           <div>
-            <span class="param-label">镜头运动（Camera）</span>
+            <span class="param-label" id="lblCamera">鏡頭運動（Camera）</span>
             <div class="pill-group" id="cameraGroup"></div>
           </div>
           <div>
-            <span class="param-label">帧率与动态质感（Frame Feel）</span>
+            <span class="param-label" id="lblFrame">幀率與動態質感（Frame Feel）</span>
             <div class="pill-group" id="frameGroup"></div>
           </div>
         </div>
         <div style="margin-top: 14px;">
-          <span class="param-label">画面动态元素（可多选）</span>
+          <span class="param-label" id="lblMotion">畫面動態元素（可多選）</span>
           <div class="pill-group" id="motionGroup"></div>
         </div>
       </div>
 
-      <!-- 5. Color Palette -->
+      <!-- 4. Color Palette -->
       <div class="card">
         <div class="card-header">
           <div class="card-title-wrap">
-            <div class="card-title">4. 色彩氛围</div>
-            <span class="card-subtitle">点击查看配色灵感</span>
+            <div class="card-title" id="sec4Title">4. 色彩氛圍</div>
+            <span class="card-subtitle" id="sec4Sub">點擊查看配色靈感</span>
           </div>
         </div>
         <div class="option-grid compact" id="colorGrid"></div>
       </div>
 
-      <!-- 6. Lighting & Texture -->
+      <!-- 5. Lighting & Texture -->
       <div class="card">
         <div class="card-header">
           <div class="card-title-wrap">
-            <div class="card-title">5. 光影与材质质感</div>
-            <span class="badge">可多选</span>
+            <div class="card-title" id="sec5Title">5. 光影與材質質感</div>
+            <span class="badge" id="sec5Badge">可多選</span>
           </div>
         </div>
         <div class="param-grid">
           <div>
-            <span class="param-label">光影效果（Lighting）</span>
+            <span class="param-label" id="lblLighting">光影效果（Lighting）</span>
             <div class="pill-group" id="lightingGroup"></div>
           </div>
           <div>
-            <span class="param-label">材质 / 媒介质感（Texture）</span>
+            <span class="param-label" id="lblTexture">材質 / 媒材質感（Texture）</span>
             <div class="pill-group" id="textureGroup"></div>
           </div>
         </div>
       </div>
 
-      <!-- 7. Mood & Era -->
+      <!-- 6. Mood -->
       <div class="card">
         <div class="card-header">
           <div class="card-title-wrap">
-            <div class="card-title">6. 氛围情绪</div>
-            <span class="badge">可多选</span>
+            <div class="card-title" id="sec6Title">6. 氛圍情緒</div>
+            <span class="badge" id="sec6Badge">可多選</span>
           </div>
         </div>
         <div class="pill-group" id="moodGroup"></div>
       </div>
 
-      <!-- 8. Technical Parameters -->
+      <!-- 7. Technical Parameters -->
       <div class="card">
         <div class="card-header">
           <div class="card-title-wrap">
-            <div class="card-title">7. 平台适配与画面参数</div>
-            <span class="card-subtitle">自动追加对应工具的常用参数</span>
+            <div class="card-title" id="sec7Title">7. 平台適配與畫面參數</div>
+            <span class="card-subtitle" id="sec7Sub">自動附加對應工具的常用參數</span>
           </div>
         </div>
 
         <div class="param-grid">
           <div>
-            <span class="param-label">目标生成工具</span>
+            <span class="param-label" id="lblPlatform">目標生成工具</span>
             <div class="pill-group" id="platformGroup"></div>
           </div>
           <div>
-            <span class="param-label">画幅比例（Aspect Ratio）</span>
+            <span class="param-label" id="lblRatio">畫幅比例（Aspect Ratio）</span>
             <div class="pill-group" id="ratioGroup"></div>
           </div>
         </div>
 
         <div style="margin-top: 16px;" class="param-grid">
           <div>
-            <span class="param-label">细节丰富度</span>
+            <span class="param-label" id="lblDetail">細節豐富度</span>
             <div class="slider-row">
               <input type="range" id="detailSlider" min="1" max="5" step="1" value="3" />
-              <span class="slider-val" id="detailVal">适中均衡</span>
+              <span class="slider-val" id="detailVal">適中均衡</span>
             </div>
           </div>
           <div>
-            <span class="param-label">排除元素（Negative Prompt）</span>
+            <span class="param-label" id="lblNeg">排除元素（Negative Prompt）</span>
             <div class="pill-group" id="negativeGroup"></div>
           </div>
         </div>
@@ -940,20 +946,20 @@
     <aside class="sidebar" id="outputPanel">
       <div class="output-card">
         <div class="output-top">
-          <h2>✨ 生成的 Prompt</h2>
-          <div class="seg-mini" role="group" aria-label="语言">
-            <button data-lang="zh" class="active">中文</button>
-            <button data-lang="en">EN</button>
-            <button data-lang="both">双语</button>
+          <h2 id="outputTitle">✨ 生成的 Prompt</h2>
+          <div class="seg-mini" role="group" aria-label="Prompt Output Language">
+            <button data-lang="zh" class="active" id="outLangZh">繁中</button>
+            <button data-lang="en" id="outLangEn">EN</button>
+            <button data-lang="both" id="outLangBoth">雙語</button>
           </div>
         </div>
 
         <div class="controls-row">
-          <div class="seg-mini" role="group" aria-label="格式">
-            <button data-format="natural" class="active">自然描述</button>
-            <button data-format="tags">关键词标签</button>
+          <div class="seg-mini" role="group" aria-label="Prompt Format">
+            <button data-format="natural" class="active" id="fmtNatural">自然描述</button>
+            <button data-format="tags" id="fmtTags">關鍵詞標籤</button>
           </div>
-          <span class="badge" id="selectionCount">已选 0 项</span>
+          <span class="badge" id="selectionCount">已選 0 項</span>
         </div>
 
         <div class="selected-tags" id="selectedTags"></div>
@@ -961,12 +967,12 @@
         <div class="prompt-box" id="promptOutput"></div>
 
         <div class="neg-preview" id="negPreview">
-          <strong>排除 / Negative：</strong><span id="negText"></span>
+          <strong id="negLabel">排除 / Negative：</strong><span id="negText"></span>
         </div>
 
         <div class="output-actions">
-          <button class="btn btn-primary" id="btnCopy">📋 复制 Prompt</button>
-          <button class="btn" id="btnSave" title="保存到下方收藏夹">⭐ 收藏</button>
+          <button class="btn btn-primary" id="btnCopy">📋 複製 Prompt</button>
+          <button class="btn" id="btnSave" title="儲存到下方收藏夾">⭐ 收藏</button>
         </div>
 
         <div class="platform-tip" id="platformTip"></div>
@@ -975,7 +981,7 @@
       <!-- History / Favorites -->
       <div class="card">
         <div class="card-header" style="margin-bottom: 10px;">
-          <div class="card-title">📌 收藏夹 / 历史记录</div>
+          <div class="card-title" id="historyTitle">📌 收藏夾 / 歷史紀錄</div>
           <button class="link-btn danger" id="btnClearHistory">清空</button>
         </div>
         <div class="history-list" id="historyList"></div>
@@ -985,25 +991,163 @@
 
   <!-- Mobile Sticky Bottom Bar -->
   <div class="mobile-bar">
-    <div style="font-size: 12.5px; color: var(--text-muted);" id="mobileSummary">已选 0 项设定</div>
+    <div style="font-size: 12.5px; color: var(--text-muted);" id="mobileSummary">已選 0 項設定</div>
     <div style="display: flex; gap: 8px;">
-      <button class="btn btn-sm" id="btnScrollOutput">查看结果</button>
-      <button class="btn btn-primary btn-sm" id="btnCopyMobile">📋 复制</button>
+      <button class="btn btn-sm" id="btnScrollOutput">查看結果</button>
+      <button class="btn btn-primary btn-sm" id="btnCopyMobile">📋 複製</button>
     </div>
   </div>
 
-  <div class="toast" id="toast">已复制到剪贴板！</div>
+  <div class="toast" id="toast">已複製到剪貼簿！</div>
 
   <script>
     // =========================================================================
-    // DATA DEFINITIONS
+    // UI TRANSLATIONS (zh = Traditional Chinese, en = English)
+    // =========================================================================
+    const I18N = {
+      zh: {
+        pageTitle: "靈感工坊 — 動畫與圖案 Prompt 互動生成器",
+        brandTitle: "靈感工坊 · Prompt 生成器",
+        brandSubtitle: "點選風格、光影與鏡頭設定，自動生成動畫與圖案提示詞",
+        modePattern: "🎨 圖案 / 插畫",
+        modeAnimation: "🎬 動畫 / 影片",
+        btnRandom: "🎲 隨機靈感",
+        btnReset: "↺ 重置",
+        sec1Title: "1. 你想畫什麼 / 做什麼動畫？",
+        sec1Sub: "可選填；不填也會先幫你生成風格框架",
+        subjectPlaceholder: "例如：一隻戴著耳機的橘貓在雨夜窗邊看霓虹城市；或者：由檸檬、綠葉與小花組成的無縫重複布藝圖案...",
+        presetsLabel: "靈感預設：",
+        sec2Title: "2. 藝術風格 / 畫風",
+        sec2Badge: "可多選融合（建議 1~2 個）",
+        styleSearchPlaceholder: "搜尋風格...",
+        sec3TitlePattern: "3. 構圖 / 圖案排列方式",
+        sec3TitleAnim: "3. 景別與鏡頭構圖",
+        sec3Badge: "單選為主",
+        animTitle: "🎬 動畫專屬設定",
+        animBadge: "鏡頭 · 動態 · 幀率質感",
+        lblCamera: "鏡頭運動（Camera）",
+        lblFrame: "幀率與動態質感（Frame Feel）",
+        lblMotion: "畫面動態元素（可多選）",
+        sec4Title: "4. 色彩氛圍",
+        sec4Sub: "點擊查看配色靈感",
+        sec5Title: "5. 光影與材質質感",
+        sec5Badge: "可多選",
+        lblLighting: "光影效果（Lighting）",
+        lblTexture: "材質 / 媒材質感（Texture）",
+        sec6Title: "6. 氛圍情緒",
+        sec6Badge: "可多選",
+        sec7Title: "7. 平台適配與畫面參數",
+        sec7Sub: "自動附加對應工具的常用參數",
+        lblPlatform: "目標生成工具",
+        lblRatio: "畫幅比例（Aspect Ratio）",
+        lblDetail: "細節豐富度",
+        lblNeg: "排除元素（Negative Prompt）",
+        outputTitle: "✨ 生成的 Prompt",
+        outLangZh: "繁中",
+        outLangEn: "EN",
+        outLangBoth: "雙語",
+        fmtNatural: "自然描述",
+        fmtTags: "關鍵詞標籤",
+        selectedCount: n => `已選 ${n} 項`,
+        mobileSummary: (mode, n) => `${mode === "animation" ? "動畫" : "圖案"} · 已選 ${n} 項`,
+        negLabel: "排除 / Negative：",
+        btnCopy: "📋 複製 Prompt",
+        btnCopyMobile: "📋 複製",
+        btnSave: "⭐ 收藏",
+        btnScrollOutput: "查看結果",
+        historyTitle: "📌 收藏夾 / 歷史紀錄",
+        btnClearHistory: "清空",
+        historyEmpty: "尚無收藏，點擊上方「⭐ 收藏」儲存喜歡的組合",
+        historyCopy: "複製",
+        historyDel: "刪除",
+        toastPreset: "已載入靈感預設 ✨",
+        toastRandom: "已為你隨機搭配一套風格 🎲",
+        toastReset: "已清空所有設定",
+        toastCopied: "已複製到剪貼簿！✓",
+        toastSaved: "已儲存到收藏夾 ⭐",
+        promptLabelZh: "繁中 Prompt",
+        promptLabelEn: "English Prompt",
+        modeTagAnim: "🎬 動畫",
+        modeTagPattern: "🎨 圖案"
+      },
+      en: {
+        pageTitle: "Prompt Studio — Interactive Animation & Pattern Prompt Builder",
+        brandTitle: "Prompt Studio · Builder",
+        brandSubtitle: "Pick styles, lighting, and camera settings to craft prompts instantly",
+        modePattern: "🎨 Pattern / Art",
+        modeAnimation: "🎬 Animation / Video",
+        btnRandom: "🎲 Surprise Me",
+        btnReset: "↺ Reset",
+        sec1Title: "1. What do you want to create?",
+        sec1Sub: "Optional; leave blank to generate a style framework",
+        subjectPlaceholder: "e.g., an orange cat wearing headphones watching neon rain from a window; or a seamless fabric pattern of lemons, leaves, and tiny blossoms...",
+        presetsLabel: "Presets:",
+        sec2Title: "2. Art Style",
+        sec2Badge: "Multi-select (1–2 recommended)",
+        styleSearchPlaceholder: "Search styles...",
+        sec3TitlePattern: "3. Composition / Pattern Layout",
+        sec3TitleAnim: "3. Shot Framing & Composition",
+        sec3Badge: "Single choice",
+        animTitle: "🎬 Animation Settings",
+        animBadge: "Camera · Motion · Frame Feel",
+        lblCamera: "Camera Movement",
+        lblFrame: "Frame Rate & Feel",
+        lblMotion: "Motion Elements (multi-select)",
+        sec4Title: "4. Color Palette",
+        sec4Sub: "Click to explore palettes",
+        sec5Title: "5. Lighting & Texture",
+        sec5Badge: "Multi-select",
+        lblLighting: "Lighting",
+        lblTexture: "Texture / Medium",
+        sec6Title: "6. Mood & Atmosphere",
+        sec6Badge: "Multi-select",
+        sec7Title: "7. Platform & Technical Settings",
+        sec7Sub: "Auto-appends common flags for your target tool",
+        lblPlatform: "Target Tool",
+        lblRatio: "Aspect Ratio",
+        lblDetail: "Detail Level",
+        lblNeg: "Exclude (Negative Prompt)",
+        outputTitle: "✨ Generated Prompt",
+        outLangZh: "繁中",
+        outLangEn: "EN",
+        outLangBoth: "Both",
+        fmtNatural: "Natural",
+        fmtTags: "Tags",
+        selectedCount: n => `${n} selected`,
+        mobileSummary: (mode, n) => `${mode === "animation" ? "Animation" : "Pattern"} · ${n} selected`,
+        negLabel: "Negative: ",
+        btnCopy: "📋 Copy Prompt",
+        btnCopyMobile: "📋 Copy",
+        btnSave: "⭐ Save",
+        btnScrollOutput: "View Prompt",
+        historyTitle: "📌 Saved Prompts",
+        btnClearHistory: "Clear",
+        historyEmpty: "No saved prompts yet. Click ⭐ Save above to keep your favorites.",
+        historyCopy: "Copy",
+        historyDel: "Delete",
+        toastPreset: "Preset loaded ✨",
+        toastRandom: "Randomized a fresh combo 🎲",
+        toastReset: "Cleared all selections",
+        toastCopied: "Copied to clipboard! ✓",
+        toastSaved: "Saved to favorites ⭐",
+        promptLabelZh: "Traditional Chinese Prompt",
+        promptLabelEn: "English Prompt",
+        modeTagAnim: "🎬 Animation",
+        modeTagPattern: "🎨 Pattern"
+      }
+    };
+
+    // =========================================================================
+    // DATA DEFINITIONS (Traditional Chinese + English)
     // =========================================================================
     const DATA = {
       presets: {
         pattern: [
           {
-            label: "🍋 柠檬绿叶无缝布艺",
-            subject: "手绘柠檬、盛开小白花与橄榄枝绿叶组成的清新图案",
+            label: "🍋 檸檬綠葉無縫布藝",
+            labelEn: "🍋 Lemon & Olive Seamless Fabric",
+            subject: "手繪檸檬、盛開小白花與橄欖枝綠葉組成的清新圖案",
+            subjectEn: "fresh pattern of hand-painted lemons, blooming white blossoms, and olive leaves",
             style: ["watercolor", "minimal-vector"],
             layout: "seamless-tile",
             color: "sage-cream",
@@ -1014,8 +1158,10 @@
             detail: 3
           },
           {
-            label: "🌊 浮世绘浪花纹样",
-            subject: "卷起的巨浪泡沫与飘落的红白樱花花瓣",
+            label: "🌊 浮世繪浪花紋樣",
+            labelEn: "🌊 Ukiyo-e Wave Pattern",
+            subject: "捲起的巨浪泡沫與飄落的紅白櫻花花瓣",
+            subjectEn: "curling great ocean waves with foam and drifting cherry blossom petals",
             style: ["ukiyoe"],
             layout: "ornament-border",
             color: "indigo-gold",
@@ -1026,8 +1172,10 @@
             detail: 4
           },
           {
-            label: "🚀 3D 粘土可爱宇航员",
-            subject: "圆滚滚的宇航员抱着一颗发光的小星星坐在月牙上",
+            label: "🚀 3D 黏土可愛太空人",
+            labelEn: "🚀 3D Clay Astronaut",
+            subject: "圓滾滾的太空人抱著一顆發光的小星星坐在彎月上",
+            subjectEn: "chubby cute astronaut hugging a glowing star while sitting on a crescent moon",
             style: ["clay", "3d-pixar"],
             layout: "centered",
             color: "pastel",
@@ -1038,8 +1186,10 @@
             detail: 4
           },
           {
-            label: "🏛 包豪斯几何海报",
-            subject: "抽象的圆弧、三角形与阶梯状几何构成",
+            label: "🏛 包浩斯幾何海報",
+            labelEn: "🏛 Bauhaus Geometric Poster",
+            subject: "抽象的圓弧、三角形與階梯狀幾何構成",
+            subjectEn: "abstract arrangement of arcs, triangles, and stepped geometric forms",
             style: ["bauhaus"],
             layout: "geometric-grid",
             color: "retro-primary",
@@ -1051,7 +1201,9 @@
           },
           {
             label: "🍵 水墨竹林山水",
-            subject: "云雾缭绕的远山、几竿疏朗翠竹与一叶孤舟",
+            labelEn: "🍵 Ink Wash Bamboo Landscape",
+            subject: "雲霧繚繞的遠山、幾竿疏朗翠竹與一葉孤舟",
+            subjectEn: "misty distant mountains, sparse bamboo stalks, and a solitary wooden boat",
             style: ["ink-wash"],
             layout: "negative-space",
             color: "monochrome-ink",
@@ -1064,8 +1216,10 @@
         ],
         animation: [
           {
-            label: "🌧 赛博雨夜霓虹街",
-            subject: "雨夜中闪烁霓虹灯牌的未来小巷，积水倒映着彩色光影，行人撑透明雨伞走过",
+            label: "🌧 賽博雨夜霓虹街",
+            labelEn: "🌧 Cyberpunk Rainy Neon Alley",
+            subject: "雨夜中閃爍霓虹燈牌的未來小巷，積水倒映著彩色光影，行人撐透明雨傘走過",
+            subjectEn: "futuristic alley glowing with neon signs on a rainy night, puddles reflecting vivid lights, pedestrians walking under clear umbrellas",
             style: ["cyberpunk", "shinkai"],
             layout: "wide-establishing",
             color: "cyber-neon",
@@ -1079,8 +1233,10 @@
             detail: 4
           },
           {
-            label: "🐱 吉卜力风海边猫咪",
-            subject: "一只三花猫坐在开满雏菊的山坡草地上，望着远处闪闪发光的蓝色大海和飘过的积雨云",
+            label: "🐱 吉卜力風海邊貓咪",
+            labelEn: "🐱 Ghibli Seaside Cat",
+            subject: "一隻三花貓坐在開滿雛菊的山坡草地上，望著遠處閃閃發光的藍色大海與飄過的積雨雲",
+            subjectEn: "a calico cat sitting on a daisy-covered hillside overlooking a sparkling blue sea and drifting summer clouds",
             style: ["ghibli"],
             layout: "rule-of-thirds",
             color: "summer-sky",
@@ -1094,8 +1250,10 @@
             detail: 4
           },
           {
-            label: "🫧 流体玻璃渐变循环",
-            subject: "半透明虹彩液体球体在空中缓缓融合、拉伸并分裂成柔和的波纹",
+            label: "🫧 流體玻璃漸層循環",
+            labelEn: "🫧 Fluid Glass Morph Loop",
+            subject: "半透明虹彩液體球體在空中緩緩融合、拉伸並分裂成柔和的波紋",
+            subjectEn: "translucent iridescent liquid spheres slowly merging, stretching, and splitting into soft ripples in midair",
             style: ["glassmorphism", "3d-c4d"],
             layout: "centered",
             color: "aurora",
@@ -1109,8 +1267,10 @@
             detail: 3
           },
           {
-            label: "🕹 像素风复古咖啡馆",
-            subject: "夜晚温暖的街角像素咖啡馆，窗内透出黄色灯光，热气从屋顶烟囱和咖啡杯袅袅升起",
+            label: "🕹 像素風復古咖啡館",
+            labelEn: "🕹 Pixel Cozy Cafe",
+            subject: "夜晚溫暖的街角像素咖啡館，窗內透出黃色燈光，熱氣從屋頂煙囪與咖啡杯嬝嬝升起",
+            subjectEn: "cozy corner pixel-art cafe at night, warm yellow window light, gentle steam rising from the chimney and coffee cups",
             style: ["pixel-art"],
             layout: "isometric",
             color: "sunset-warm",
@@ -1127,160 +1287,160 @@
       },
 
       styles: [
-        { id: "ghibli", name: "吉卜力手绘", desc: "温暖治愈的动画背景与自然光", en: "Studio Ghibli hand-drawn anime style", icon: "🌿" },
-        { id: "shinkai", name: "新海诚光影", desc: "通透天空、强烈光线与细腻细节", en: "Makoto Shinkai luminous anime style", icon: "🌤" },
-        { id: "minimal-vector", name: "极简扁平矢量", desc: "干净利落色块，适合图标/图案", en: "minimalist flat vector illustration", icon: "🔷" },
-        { id: "watercolor", name: "通透水彩手绘", desc: "自然晕染边缘、轻盈纸感", en: "delicate watercolor painting style", icon: "🎨" },
-        { id: "ink-wash", name: "中国水墨国风", desc: "墨韵留白、东方意境写意", en: "traditional Chinese ink wash painting (shuimo)", icon: "🖌" },
-        { id: "ukiyoe", name: "日式浮世绘", desc: "粗轮廓线、复古平涂木版画", en: "classic Japanese ukiyo-e woodblock print style", icon: "🌊" },
-        { id: "3d-pixar", name: "3D 卡通渲染", desc: "圆润Q弹造型、皮克斯级质感", en: "Pixar-inspired 3D rendered animation style", icon: "🧸" },
-        { id: "3d-c4d", name: "C4D 抽象视觉", desc: "现代商业动态设计与几何材质", en: "modern Cinema 4D / Octane 3D motion graphics", icon: "🧊" },
-        { id: "clay", name: "粘土定格动画", desc: "手工指纹感、软萌定格趣味", en: "charming stop-motion claymation style", icon: "🧱" },
-        { id: "cyberpunk", name: "赛博朋克科幻", desc: "高科技低生活、霓虹与雨雾", en: "cyberpunk sci-fi aesthetic", icon: "🌃" },
-        { id: "vaporwave", name: "蒸汽波复古", desc: "80年代网格、粉紫霓虹与雕塑", en: "retro vaporwave and synthwave aesthetic", icon: "📼" },
-        { id: "pixel-art", name: "像素艺术", desc: "复古游戏点阵、精致像素颗粒", en: "crisp retro 16-bit pixel art style", icon: "👾" },
-        { id: "bauhaus", name: "包豪斯几何", desc: "经典原色与理性几何构图", en: "Bauhaus modernist geometric poster style", icon: "🟥" },
-        { id: "paper-cut", name: "多层剪纸拼贴", desc: "纸层投影、立体手工绘本感", en: "layered paper-cut collage art style", icon: "✂️" },
-        { id: "glassmorphism", name: "全息玻璃流体", desc: "磨砂玻璃、虹彩折射与科技感", en: "iridescent glassmorphism and holographic style", icon: "🫧" },
-        { id: "line-art", name: "极简线条插画", desc: "单色流畅钢笔线、优雅留白", en: "clean continuous monoline art illustration", icon: "✒️" },
-        { id: "pop-art", name: "波普漫画撞色", desc: "网点阴影、高饱和撞色张力", en: "bold retro pop art comic style with halftone dots", icon: "💥" },
-        { id: "cinematic", name: "电影胶片写实", desc: "实拍级景深、真实镜头光学感", en: "cinematic photorealistic film still style", icon: "🎞" }
+        { id: "ghibli", name: "吉卜力手繪", nameEn: "Studio Ghibli", desc: "溫暖治癒的動畫背景與自然光", descEn: "Warm hand-drawn anime & natural light", en: "Studio Ghibli hand-drawn anime style", icon: "🌿" },
+        { id: "shinkai", name: "新海誠光影", nameEn: "Makoto Shinkai", desc: "通透天空、強烈光線與細膩細節", descEn: "Luminous skies & intricate lighting", en: "Makoto Shinkai luminous anime style", icon: "🌤" },
+        { id: "minimal-vector", name: "極簡扁平向量", nameEn: "Minimal Vector", desc: "乾淨俐落色塊，適合圖示/圖案", descEn: "Crisp flat shapes for icons & patterns", en: "minimalist flat vector illustration", icon: "🔷" },
+        { id: "watercolor", name: "通透水彩手繪", nameEn: "Watercolor", desc: "自然暈染邊緣、輕盈紙感", descEn: "Soft blended edges & light paper feel", en: "delicate watercolor painting style", icon: "🎨" },
+        { id: "ink-wash", name: "東方水墨國風", nameEn: "Ink Wash (Shuimo)", desc: "墨韻留白、東方寫意意境", descEn: "Poetic brushwork & negative space", en: "traditional Chinese ink wash painting (shuimo)", icon: "🖌" },
+        { id: "ukiyoe", name: "日式浮世繪", nameEn: "Ukiyo-e", desc: "粗輪廓線、復古平塗木版畫", descEn: "Bold outlines & vintage woodblock print", en: "classic Japanese ukiyo-e woodblock print style", icon: "🌊" },
+        { id: "3d-pixar", name: "3D 卡通渲染", nameEn: "3D Pixar Style", desc: "圓潤Q彈造型、皮克斯級質感", descEn: "Playful rounded 3D animation look", en: "Pixar-inspired 3D rendered animation style", icon: "🧸" },
+        { id: "3d-c4d", name: "C4D 抽象視覺", nameEn: "Cinema 4D / 3D", desc: "現代商業動態設計與幾何材質", descEn: "Modern geometric 3D motion graphics", en: "modern Cinema 4D / Octane 3D motion graphics", icon: "🧊" },
+        { id: "clay", name: "黏土定格動畫", nameEn: "Claymation", desc: "手工指紋感、軟萌定格趣味", descEn: "Tactile handcrafted stop-motion clay", en: "charming stop-motion claymation style", icon: "🧱" },
+        { id: "cyberpunk", name: "賽博龐克科幻", nameEn: "Cyberpunk", desc: "高科技低生活、霓虹與雨霧", descEn: "Neon sci-fi streets & rainy mist", en: "cyberpunk sci-fi aesthetic", icon: "🌃" },
+        { id: "vaporwave", name: "蒸氣波復古", nameEn: "Vaporwave", desc: "80年代網格、粉紫霓虹與雕塑", descEn: "80s retro grids, pink-violet neon", en: "retro vaporwave and synthwave aesthetic", icon: "📼" },
+        { id: "pixel-art", name: "像素藝術", nameEn: "Pixel Art", desc: "復古遊戲點陣、精緻像素顆粒", descEn: "Crisp retro 16-bit game sprites", en: "crisp retro 16-bit pixel art style", icon: "👾" },
+        { id: "bauhaus", name: "包浩斯幾何", nameEn: "Bauhaus", desc: "經典原色與理性幾何構圖", descEn: "Primary colors & geometric modernism", en: "Bauhaus modernist geometric poster style", icon: "🟥" },
+        { id: "paper-cut", name: "多層剪紙拼貼", nameEn: "Paper Cut Collage", desc: "紙層投影、立體手工繪本感", descEn: "Layered paper depth & storybook feel", en: "layered paper-cut collage art style", icon: "✂️" },
+        { id: "glassmorphism", name: "全息玻璃流體", nameEn: "Glassmorphism", desc: "霧面玻璃、虹彩折射與科技感", descEn: "Frosted glass & iridescent refraction", en: "iridescent glassmorphism and holographic style", icon: "🫧" },
+        { id: "line-art", name: "極簡線條插畫", nameEn: "Monoline Art", desc: "單色流暢鋼筆線、優雅留白", descEn: "Clean continuous pen strokes", en: "clean continuous monoline art illustration", icon: "✒️" },
+        { id: "pop-art", name: "普普漫畫撞色", nameEn: "Pop Art Comic", desc: "網點陰影、高飽和撞色張力", descEn: "Halftone dots & bold saturated hues", en: "bold retro pop art comic style with halftone dots", icon: "💥" },
+        { id: "cinematic", name: "電影底片寫實", nameEn: "Cinematic Film", desc: "實拍級景深、真實鏡頭光學感", descEn: "Photorealistic depth & film optics", en: "cinematic photorealistic film still style", icon: "🎞" }
       ],
 
       layouts: {
         pattern: [
-          { id: "seamless-tile", name: "无缝循环平铺", desc: "可作为壁纸/布料/包装重复铺开", en: "seamless repeating tile pattern" },
-          { id: "centered", name: "中心对称主体", desc: "视觉焦点居中，适合贴纸/Logo", en: "centered symmetrical composition" },
-          { id: "mandala", name: "曼陀罗放射", desc: "由中心向外均匀旋转对称", en: "radial mandala symmetrical layout" },
-          { id: "geometric-grid", name: "秩序几何网格", desc: "模块整齐排列，现代平面感", en: "structured geometric grid layout" },
-          { id: "scattered", name: "自由散落平铺", desc: "大小错落，自然活泼的装饰图案", en: "playful scattered all-over pattern" },
-          { id: "negative-space", name: "大面积留白", desc: "呼吸感强，适合海报或桌面背景", en: "minimalist composition with generous negative space" },
-          { id: "isometric", name: "等距微缩俯视", desc: "2.5D 立体小世界视角", en: "isometric top-down miniature diorama view" },
-          { id: "ornament-border", name: "边框花纹装饰", desc: "适合卡片、画框或书籍装帧", en: "ornamental decorative border composition" }
+          { id: "seamless-tile", name: "無縫循環平鋪", nameEn: "Seamless Tile", desc: "可作為桌布/布料/包裝重複鋪開", descEn: "Repeats cleanly for fabric & wallpaper", en: "seamless repeating tile pattern" },
+          { id: "centered", name: "中心對稱主體", nameEn: "Centered", desc: "視覺焦點置中，適合貼紙/Logo", descEn: "Focal subject centered for stickers/logos", en: "centered symmetrical composition" },
+          { id: "mandala", name: "曼陀羅放射", nameEn: "Radial Mandala", desc: "由中心向外均勻旋轉對稱", descEn: "Rotational symmetry outward from center", en: "radial mandala symmetrical layout" },
+          { id: "geometric-grid", name: "秩序幾何網格", nameEn: "Geometric Grid", desc: "模組整齊排列，現代平面感", descEn: "Organized modular grid layout", en: "structured geometric grid layout" },
+          { id: "scattered", name: "自由散落平鋪", nameEn: "Scattered All-Over", desc: "大小錯落，自然活潑的裝飾圖案", descEn: "Playful varied motifs spread naturally", en: "playful scattered all-over pattern" },
+          { id: "negative-space", name: "大面積留白", nameEn: "Negative Space", desc: "呼吸感強，適合海報或桌面背景", descEn: "Airy breathing room for posters/backgrounds", en: "minimalist composition with generous negative space" },
+          { id: "isometric", name: "等距微縮俯視", nameEn: "Isometric View", desc: "2.5D 立體小世界視角", descEn: "2.5D miniature diorama angle", en: "isometric top-down miniature diorama view" },
+          { id: "ornament-border", name: "邊框花紋裝飾", nameEn: "Ornamental Border", desc: "適合卡片、畫框或書籍裝幀", descEn: "Decorative frame for cards & covers", en: "ornamental decorative border composition" }
         ],
         animation: [
-          { id: "wide-establishing", name: "广角远景", desc: "交代完整环境与宏大空间感", en: "wide establishing shot" },
-          { id: "rule-of-thirds", name: "三分法构图", desc: "经典电影叙事构图，自然平衡", en: "rule of thirds cinematic framing" },
-          { id: "centered", name: "中心对称聚焦", desc: "强烈仪式感或产品/角色展示", en: "centered symmetrical framing" },
-          { id: "close-up", name: "特写微距镜头", desc: "放大材质、眼神或细微动作", en: "intimate macro close-up shot" },
-          { id: "isometric", name: "等距微缩视角", desc: "适合循环小场景与动态图标", en: "isometric miniature view" },
-          { id: "top-down", name: "上帝俯拍视角", desc: "几何秩序感强、创意转场利器", en: "overhead top-down flat lay shot" },
-          { id: "low-angle", name: "低机位仰拍", desc: "显得高大、有压迫感或史诗感", en: "dramatic low-angle upward shot" },
-          { id: "negative-space", name: "留白极简构图", desc: "画面干净，方便后期叠加文字", en: "clean minimalist framing with negative space" }
+          { id: "wide-establishing", name: "廣角遠景", nameEn: "Wide Shot", desc: "交代完整環境與宏大空間感", descEn: "Shows the full environment & scale", en: "wide establishing shot" },
+          { id: "rule-of-thirds", name: "三分法構圖", nameEn: "Rule of Thirds", desc: "經典電影敘事構圖，自然平衡", descEn: "Classic balanced cinematic framing", en: "rule of thirds cinematic framing" },
+          { id: "centered", name: "中心對稱聚焦", nameEn: "Centered", desc: "強烈儀式感或產品/角色展示", descEn: "Strong focus for heroes or products", en: "centered symmetrical framing" },
+          { id: "close-up", name: "特寫微距鏡頭", nameEn: "Macro Close-Up", desc: "放大材質、眼神或細微動作", descEn: "Highlights texture & subtle motion", en: "intimate macro close-up shot" },
+          { id: "isometric", name: "等距微縮視角", nameEn: "Isometric", desc: "適合循環小場景與動態圖示", descEn: "Great for looping mini worlds", en: "isometric miniature view" },
+          { id: "top-down", name: "上帝俯拍視角", nameEn: "Top-Down Flat Lay", desc: "幾何秩序感強、創意轉場利器", descEn: "Strong geometric overhead look", en: "overhead top-down flat lay shot" },
+          { id: "low-angle", name: "低機位仰拍", nameEn: "Low Angle", desc: "顯得高大、有壓迫感或史詩感", descEn: "Epic upward perspective", en: "dramatic low-angle upward shot" },
+          { id: "negative-space", name: "留白極簡構圖", nameEn: "Negative Space", desc: "畫面乾淨，方便後期疊加文字", descEn: "Clean area for overlaying titles", en: "clean minimalist framing with negative space" }
         ]
       },
 
       colors: [
-        { id: "pastel", name: "马卡龙柔和", desc: "粉蓝嫩黄", en: "soft pastel color palette", swatches: ["#ffd6e0", "#c9e4ff", "#fff3b0", "#c8f7dc"] },
-        { id: "morandi", name: "莫兰迪高级灰", desc: "温柔低饱和", en: "muted Morandi low-saturation palette", swatches: ["#c9b7a6", "#9eb1b5", "#d9c9ba", "#7c8c85"] },
-        { id: "cyber-neon", name: "赛博霓虹粉蓝", desc: "暗底荧光撞色", en: "vibrant cyberpunk neon magenta and cyan palette", swatches: ["#0f1024", "#ff2a85", "#00f0ff", "#7b2cbf"] },
-        { id: "sunset-warm", name: "日落暖橙紫", desc: "温暖电影黄昏", en: "warm sunset amber, coral and twilight purple palette", swatches: ["#ff9f68", "#ff5f6d", "#845ec2", "#2c1e4a"] },
-        { id: "sage-cream", name: "森系鼠尾草奶油", desc: "清新自然治愈", en: "fresh sage green, lemon yellow and warm cream palette", swatches: ["#f9f5eb", "#a3b899", "#f4d35e", "#4f6d52"] },
-        { id: "indigo-gold", name: "靛蓝鎏金", desc: "典雅东方质感", en: "deep indigo blue and antique gold palette", swatches: ["#162447", "#1f4068", "#d4af37", "#f5f1e6"] },
-        { id: "summer-sky", name: "晴空蔚蓝草绿", desc: "夏日通透青春", en: "bright azure sky blue, crisp white and fresh meadow green", swatches: ["#3b82f6", "#93c5fd", "#ffffff", "#65a30d"] },
-        { id: "aurora", name: "极光虹彩渐变", desc: "未来梦幻光泽", en: "iridescent aurora violet, teal and pearlescent pink gradient", swatches: ["#6366f1", "#2dd4bf", "#f472b6", "#e0e7ff"] },
-        { id: "retro-primary", name: "复古波普原色", desc: "红黄蓝高对比", en: "bold retro Bauhaus primary red, yellow, cobalt blue and cream", swatches: ["#e63946", "#f4c430", "#1d3557", "#f1faee"] },
-        { id: "monochrome-ink", name: "黑白水墨极简", desc: "留白克制高级", en: "monochrome black ink, charcoal gray and warm off-white", swatches: ["#1a1a1a", "#5c5c5c", "#b8b8b8", "#f6f4ee"] }
+        { id: "pastel", name: "馬卡龍柔和", nameEn: "Soft Pastel", desc: "粉藍嫩黃", descEn: "Blush, sky & butter", en: "soft pastel color palette", swatches: ["#ffd6e0", "#c9e4ff", "#fff3b0", "#c8f7dc"] },
+        { id: "morandi", name: "莫蘭迪高級灰", nameEn: "Muted Morandi", desc: "溫柔低飽和", descEn: "Calm low-saturation tones", en: "muted Morandi low-saturation palette", swatches: ["#c9b7a6", "#9eb1b5", "#d9c9ba", "#7c8c85"] },
+        { id: "cyber-neon", name: "賽博霓虹粉藍", nameEn: "Cyber Neon", desc: "暗底螢光撞色", descEn: "Magenta & cyan on dark", en: "vibrant cyberpunk neon magenta and cyan palette", swatches: ["#0f1024", "#ff2a85", "#00f0ff", "#7b2cbf"] },
+        { id: "sunset-warm", name: "日落暖橘紫", nameEn: "Sunset Amber", desc: "溫暖電影黃昏", descEn: "Warm dusk coral & violet", en: "warm sunset amber, coral and twilight purple palette", swatches: ["#ff9f68", "#ff5f6d", "#845ec2", "#2c1e4a"] },
+        { id: "sage-cream", name: "森系鼠尾草奶油", nameEn: "Sage & Cream", desc: "清新自然治癒", descEn: "Fresh botanical warmth", en: "fresh sage green, lemon yellow and warm cream palette", swatches: ["#f9f5eb", "#a3b899", "#f4d35e", "#4f6d52"] },
+        { id: "indigo-gold", name: "靛藍鎏金", nameEn: "Indigo & Gold", desc: "典雅東方質感", descEn: "Deep blue & antique gold", en: "deep indigo blue and antique gold palette", swatches: ["#162447", "#1f4068", "#d4af37", "#f5f1e6"] },
+        { id: "summer-sky", name: "晴空蔚藍草綠", nameEn: "Summer Sky", desc: "夏日通透青春", descEn: "Azure sky & fresh meadow", en: "bright azure sky blue, crisp white and fresh meadow green", swatches: ["#3b82f6", "#93c5fd", "#ffffff", "#65a30d"] },
+        { id: "aurora", name: "極光虹彩漸層", nameEn: "Aurora Iridescent", desc: "未來夢幻光澤", descEn: "Violet, teal & pearl pink", en: "iridescent aurora violet, teal and pearlescent pink gradient", swatches: ["#6366f1", "#2dd4bf", "#f472b6", "#e0e7ff"] },
+        { id: "retro-primary", name: "復古普普原色", nameEn: "Retro Primary", desc: "紅黃藍高對比", descEn: "Classic bold primary hues", en: "bold retro Bauhaus primary red, yellow, cobalt blue and cream", swatches: ["#e63946", "#f4c430", "#1d3557", "#f1faee"] },
+        { id: "monochrome-ink", name: "黑白水墨極簡", nameEn: "Monochrome Ink", desc: "留白克制高級", descEn: "Charcoal, ink & off-white", en: "monochrome black ink, charcoal gray and warm off-white", swatches: ["#1a1a1a", "#5c5c5c", "#b8b8b8", "#f6f4ee"] }
       ],
 
       lighting: [
-        { id: "soft-flat", name: "均匀平光（图案推荐）", en: "even flat lighting without harsh shadows" },
-        { id: "studio-soft", name: "柔光摄影棚", en: "soft diffused studio lighting" },
-        { id: "sunbeams", name: "丁达尔耶稣光", en: "dramatic volumetric sunbeams" },
-        { id: "golden-hour", name: "金色黄昏逆光", en: "warm golden hour sunlight" },
-        { id: "rim-light", name: "高级轮廓光", en: "crisp rim lighting highlighting edges" },
-        { id: "neon-glow", name: "霓虹发光漫反射", en: "glowing neon reflections" },
-        { id: "warm-glow", name: "温暖局域灯光", en: "cozy warm ambient glow" },
-        { id: "misty-glow", name: "薄雾柔光", en: "ethereal misty atmospheric light" }
+        { id: "soft-flat", name: "均勻平光（圖案推薦）", nameEn: "Flat Even Light", en: "even flat lighting without harsh shadows" },
+        { id: "studio-soft", name: "柔光攝影棚", nameEn: "Soft Studio", en: "soft diffused studio lighting" },
+        { id: "sunbeams", name: "丁達爾耶穌光", nameEn: "Volumetric Sunbeams", en: "dramatic volumetric sunbeams" },
+        { id: "golden-hour", name: "金色黃昏逆光", nameEn: "Golden Hour", en: "warm golden hour sunlight" },
+        { id: "rim-light", name: "高級輪廓光", nameEn: "Rim Lighting", en: "crisp rim lighting highlighting edges" },
+        { id: "neon-glow", name: "霓虹發光漫反射", nameEn: "Neon Glow", en: "glowing neon reflections" },
+        { id: "warm-glow", name: "溫暖局域燈光", nameEn: "Warm Ambient Glow", en: "cozy warm ambient glow" },
+        { id: "misty-glow", name: "薄霧柔光", nameEn: "Misty Glow", en: "ethereal misty atmospheric light" }
       ],
 
       texture: [
-        { id: "paper-grain", name: "细腻手绘纸纹", en: "subtle textured watercolor paper grain" },
-        { id: "film-grain", name: "复古胶片颗粒", en: "organic 35mm film grain texture" },
-        { id: "clean-smooth", name: "光滑洁净矢量面", en: "ultra-clean smooth finish" },
-        { id: "matte-clay", name: "哑光磨砂泥塑", en: "matte clay texture with subtle handcrafted details" },
-        { id: "glass-refract", name: "通透玻璃折射", en: "translucent frosted glass refraction" },
-        { id: "woodblock", name: "木版印刷肌理", en: "vintage woodblock print grain" },
-        { id: "rice-paper", name: "宣纸洇墨纤维", en: "delicate rice paper fiber texture" },
-        { id: "hand-painted", name: "可见笔触油彩", en: "expressive visible brushstrokes" },
-        { id: "wet-reflective", name: "湿润镜面倒影", en: "wet glossy reflective surfaces" },
-        { id: "fabric-weave", name: "织物布艺肌理", en: "soft woven fabric texture" }
+        { id: "paper-grain", name: "細膩手繪紙紋", nameEn: "Paper Grain", en: "subtle textured watercolor paper grain" },
+        { id: "film-grain", name: "復古底片顆粒", nameEn: "35mm Film Grain", en: "organic 35mm film grain texture" },
+        { id: "clean-smooth", name: "光滑潔淨向量面", nameEn: "Clean Smooth", en: "ultra-clean smooth finish" },
+        { id: "matte-clay", name: "霧面磨砂泥塑", nameEn: "Matte Clay", en: "matte clay texture with subtle handcrafted details" },
+        { id: "glass-refract", name: "通透玻璃折射", nameEn: "Frosted Glass", en: "translucent frosted glass refraction" },
+        { id: "woodblock", name: "木版印刷肌理", nameEn: "Woodblock Grain", en: "vintage woodblock print grain" },
+        { id: "rice-paper", name: "宣紙暈墨纖維", nameEn: "Rice Paper Fiber", en: "delicate rice paper fiber texture" },
+        { id: "hand-painted", name: "可見筆觸油彩", nameEn: "Brushstrokes", en: "expressive visible brushstrokes" },
+        { id: "wet-reflective", name: "濕潤鏡面倒影", nameEn: "Wet Reflective", en: "wet glossy reflective surfaces" },
+        { id: "fabric-weave", name: "織物布藝肌理", nameEn: "Woven Fabric", en: "soft woven fabric texture" }
       ],
 
       mood: [
-        { id: "healing", name: "治愈温暖", en: "cozy and heartwarming" },
-        { id: "dreamy", name: "梦幻空灵", en: "dreamy and ethereal" },
-        { id: "serene", name: "宁静放松", en: "calm and serene" },
-        { id: "zen", name: "东方禅意", en: "zen and poetic" },
-        { id: "energetic", name: "元气活力", en: "playful and energetic" },
-        { id: "nostalgic", name: "怀旧复古", en: "nostalgic and bittersweet" },
-        { id: "futuristic", name: "未来科技", en: "sleek and futuristic" },
-        { id: "mysterious", name: "神秘暗黑", en: "mysterious and atmospheric" },
-        { id: "dramatic", name: "史诗张力", en: "dramatic and epic" },
-        { id: "modern", name: "现代设计感", en: "clean contemporary aesthetic" }
+        { id: "healing", name: "治癒溫暖", nameEn: "Cozy & Warm", en: "cozy and heartwarming" },
+        { id: "dreamy", name: "夢幻空靈", nameEn: "Dreamy", en: "dreamy and ethereal" },
+        { id: "serene", name: "寧靜放鬆", nameEn: "Serene", en: "calm and serene" },
+        { id: "zen", name: "東方禪意", nameEn: "Zen & Poetic", en: "zen and poetic" },
+        { id: "energetic", name: "元氣活力", nameEn: "Energetic", en: "playful and energetic" },
+        { id: "nostalgic", name: "懷舊復古", nameEn: "Nostalgic", en: "nostalgic and bittersweet" },
+        { id: "futuristic", name: "未來科技", nameEn: "Futuristic", en: "sleek and futuristic" },
+        { id: "mysterious", name: "神秘暗黑", nameEn: "Mysterious", en: "mysterious and atmospheric" },
+        { id: "dramatic", name: "史詩張力", nameEn: "Dramatic", en: "dramatic and epic" },
+        { id: "modern", name: "現代設計感", nameEn: "Modern", en: "clean contemporary aesthetic" }
       ],
 
       camera: [
-        { id: "static", name: "固定机位", en: "static locked-off camera" },
-        { id: "slow-zoom-in", name: "缓慢推进", en: "slow smooth dolly zoom-in" },
-        { id: "slow-zoom-out", name: "缓慢拉远", en: "slow graceful zoom-out reveal" },
-        { id: "slow-pan", name: "平稳横移", en: "gentle horizontal pan movement" },
-        { id: "orbit", name: "环绕旋转", en: "smooth 360-degree orbital camera move" },
-        { id: "fpv", name: "穿梭飞行视角", en: "dynamic gliding FPV camera move" },
-        { id: "handheld", name: "纪实微晃", en: "subtle organic handheld camera sway" }
+        { id: "static", name: "固定機位", nameEn: "Static Camera", en: "static locked-off camera" },
+        { id: "slow-zoom-in", name: "緩慢推進", nameEn: "Slow Zoom In", en: "slow smooth dolly zoom-in" },
+        { id: "slow-zoom-out", name: "緩慢拉遠", nameEn: "Slow Zoom Out", en: "slow graceful zoom-out reveal" },
+        { id: "slow-pan", name: "平穩橫移", nameEn: "Gentle Pan", en: "gentle horizontal pan movement" },
+        { id: "orbit", name: "環繞旋轉", nameEn: "360° Orbit", en: "smooth 360-degree orbital camera move" },
+        { id: "fpv", name: "穿梭飛行視角", nameEn: "FPV Glide", en: "dynamic gliding FPV camera move" },
+        { id: "handheld", name: "紀實微晃", nameEn: "Handheld Sway", en: "subtle organic handheld camera sway" }
       ],
 
       frame: [
-        { id: "smooth-60", name: "丝滑 60fps", en: "ultra-smooth 60fps fluid motion" },
-        { id: "cinema-24", name: "电影感 24fps", en: "cinematic 24fps film cadence" },
-        { id: "anime-12", name: "日漫抽帧 12fps", en: "hand-animated 12fps anime feel" },
-        { id: "stop-motion", name: "定格逐帧感", en: "tactile stop-motion frame-by-frame charm" },
-        { id: "slow-mo", name: "优雅慢动作", en: "graceful slow motion" }
+        { id: "smooth-60", name: "絲滑 60fps", nameEn: "Smooth 60fps", en: "ultra-smooth 60fps fluid motion" },
+        { id: "cinema-24", name: "電影感 24fps", nameEn: "Cinema 24fps", en: "cinematic 24fps film cadence" },
+        { id: "anime-12", name: "日漫抽幀 12fps", nameEn: "Anime 12fps", en: "hand-animated 12fps anime feel" },
+        { id: "stop-motion", name: "定格逐幀感", nameEn: "Stop-Motion", en: "tactile stop-motion frame-by-frame charm" },
+        { id: "slow-mo", name: "優雅慢動作", nameEn: "Slow Motion", en: "graceful slow motion" }
       ],
 
       motion: [
-        { id: "loop", name: "无缝循环 (Seamless Loop)", en: "seamless looping animation" },
-        { id: "wind-breeze", name: "微风吹拂晃动", en: "gentle swaying in the breeze" },
-        { id: "particles", name: "微尘/光点飘浮", en: "floating luminous dust particles" },
-        { id: "rain-snow", name: "雨滴/飘雪坠落", en: "softly falling rain droplets" },
-        { id: "liquid-morph", name: "流体变形融合", en: "smooth liquid morphing dynamics" },
-        { id: "smoke-steam", name: "烟雾/热气袅袅", en: "wispy curling steam rising gently" },
-        { id: "bouncy", name: "Q弹缓动节奏", en: "playful bouncy easing motion" },
-        { id: "smooth-ease", name: "丝滑缓入缓出", en: "silky ease-in-out motion curves" },
-        { id: "glitch", name: "轻量故障闪烁", en: "subtle digital glitch flickers" }
+        { id: "loop", name: "無縫循環 (Loop)", nameEn: "Seamless Loop", en: "seamless looping animation" },
+        { id: "wind-breeze", name: "微風吹拂晃動", nameEn: "Gentle Breeze", en: "gentle swaying in the breeze" },
+        { id: "particles", name: "微塵 / 光點飄浮", nameEn: "Floating Particles", en: "floating luminous dust particles" },
+        { id: "rain-snow", name: "雨滴 / 飄雪墜落", nameEn: "Falling Rain / Snow", en: "softly falling rain droplets" },
+        { id: "liquid-morph", name: "流體變形融合", nameEn: "Liquid Morph", en: "smooth liquid morphing dynamics" },
+        { id: "smoke-steam", name: "煙霧 / 熱氣嬝嬝", nameEn: "Rising Steam", en: "wispy curling steam rising gently" },
+        { id: "bouncy", name: "Q彈緩動節奏", nameEn: "Bouncy Easing", en: "playful bouncy easing motion" },
+        { id: "smooth-ease", name: "絲滑緩入緩出", nameEn: "Smooth Ease-In-Out", en: "silky ease-in-out motion curves" },
+        { id: "glitch", name: "輕量故障閃爍", nameEn: "Subtle Glitch", en: "subtle digital glitch flickers" }
       ],
 
       platforms: [
-        { id: "general", name: "通用描述", tip: "适合直接粘贴到各类 AI 绘画或视频工具中使用。" },
-        { id: "midjourney", name: "Midjourney", tip: "自动追加 --ar 比例、--s 风格化程度；图案平铺模式自动加 --tile。" },
-        { id: "video", name: "Sora / Runway / 可灵", tip: "偏重画面动态、运镜与氛围的连贯自然语言描述。" },
-        { id: "sd", name: "SD / Flux", tip: "适合配合 Negative Prompt（负面提示词）一起粘贴使用。" },
-        { id: "svg", name: "SVG / 矢量图案", tip: "强调纯色色块、清晰边缘、无杂乱背景，便于导出矢量图。" }
+        { id: "general", name: "通用描述", nameEn: "General", tip: "適合直接貼到各類 AI 繪圖或影片工具中使用。", tipEn: "Ready to paste into any AI image or video generator." },
+        { id: "midjourney", name: "Midjourney", nameEn: "Midjourney", tip: "自動附加 --ar 比例、--s 風格化程度；無縫平鋪圖案自動加 --tile。", tipEn: "Auto-appends --ar, --s stylize, and --tile for seamless patterns." },
+        { id: "video", name: "Sora / Runway / 可靈", nameEn: "Sora / Runway / Kling", tip: "偏重畫面動態、運鏡與氛圍的連貫自然語言描述。", tipEn: "Optimized natural-language phrasing for motion and camera direction." },
+        { id: "sd", name: "SD / Flux", nameEn: "SD / Flux", tip: "適合搭配 Negative Prompt（負面提示詞）一起貼上使用。", tipEn: "Pairs neatly with the Negative Prompt field below." },
+        { id: "svg", name: "SVG / 向量圖案", nameEn: "SVG / Vector", tip: "強調純色色塊、清晰邊緣、無雜亂背景，方便匯出向量圖。", tipEn: "Emphasizes clean edges and flat shapes for vector export." }
       ],
 
       ratios: [
-        { id: "1:1", name: "1:1 正方形" },
-        { id: "16:9", name: "16:9 横屏" },
-        { id: "9:16", name: "9:16 竖屏" },
-        { id: "4:3", name: "4:3 经典" },
-        { id: "3:4", name: "3:4 海报" },
-        { id: "21:9", name: "21:9 电影宽幅" }
+        { id: "1:1", name: "1:1 正方形", nameEn: "1:1 Square" },
+        { id: "16:9", name: "16:9 橫式", nameEn: "16:9 Landscape" },
+        { id: "9:16", name: "9:16 直式", nameEn: "9:16 Portrait" },
+        { id: "4:3", name: "4:3 經典", nameEn: "4:3 Classic" },
+        { id: "3:4", name: "3:4 海報", nameEn: "3:4 Poster" },
+        { id: "21:9", name: "21:9 電影寬幅", nameEn: "21:9 Ultrawide" }
       ],
 
       detailLevels: [
-        { val: 1, label: "极简纯粹", zh: "极简留白、概括抽象", en: "ultra-minimalist, clean simple shapes" },
-        { val: 2, label: "清爽简洁", zh: "层次清晰、适度简化", en: "clean and simplified composition" },
-        { val: 3, label: "适中均衡", zh: "细节丰富度适中、视觉均衡", en: "balanced level of detail" },
-        { val: 4, label: "精致细腻", zh: "刻画精致、丰富细节层次", en: "intricate and finely detailed" },
-        { val: 5, label: "极致繁复", zh: "超高精度、极致繁复细节", en: "hyper-detailed, masterpiece quality" }
+        { val: 1, label: "極簡純粹", labelEn: "Minimal", zh: "極簡留白、概括抽象", en: "ultra-minimalist, clean simple shapes" },
+        { val: 2, label: "清爽簡潔", labelEn: "Clean", zh: "層次清晰、適度簡化", en: "clean and simplified composition" },
+        { val: 3, label: "適中均衡", labelEn: "Balanced", zh: "細節豐富度適中、視覺均衡", en: "balanced level of detail" },
+        { val: 4, label: "精緻細膩", labelEn: "Detailed", zh: "刻畫精緻、豐富細節層次", en: "intricate and finely detailed" },
+        { val: 5, label: "極致繁複", labelEn: "Ultra Rich", zh: "超高精度、極致繁複細節", en: "hyper-detailed, masterpiece quality" }
       ],
 
       negatives: [
-        { id: "text", name: "无文字/水印", zh: "文字、字母、水印、签名", en: "text, letters, watermark, signature" },
-        { id: "blur", name: "无模糊低清", zh: "模糊、低分辨率、噪点过多", en: "blurry, low quality, lowres, jpeg artifacts" },
-        { id: "clutter", name: "无杂乱背景", zh: "杂乱背景、元素拥挤", en: "cluttered background, messy composition" },
-        { id: "distort", name: "无畸变崩坏", zh: "变形、畸变、多余肢体、闪烁崩坏", en: "deformed, distorted, extra limbs, flickering" },
-        { id: "oversat", name: "避免过曝/俗艳", zh: "过曝、过于刺眼的荧光色", en: "overexposed, harsh neon, oversaturated" }
+        { id: "text", name: "無文字 / 浮水印", nameEn: "No Text / Watermark", zh: "文字、字母、浮水印、簽名", en: "text, letters, watermark, signature" },
+        { id: "blur", name: "無模糊低畫質", nameEn: "No Blur / Low Quality", zh: "模糊、低解析度、噪點過多", en: "blurry, low quality, lowres, jpeg artifacts" },
+        { id: "clutter", name: "無雜亂背景", nameEn: "No Clutter", zh: "雜亂背景、元素擁擠", en: "cluttered background, messy composition" },
+        { id: "distort", name: "無畸變崩壞", nameEn: "No Distortion", zh: "變形、畸變、多餘肢體、閃爍崩壞", en: "deformed, distorted, extra limbs, flickering" },
+        { id: "oversat", name: "避免過曝 / 俗豔", nameEn: "No Oversaturation", zh: "過曝、過於刺眼的螢光色", en: "overexposed, harsh neon, oversaturated" }
       ]
     };
 
@@ -1288,8 +1448,9 @@
     // STATE
     // =========================================================================
     const state = {
+      uiLang: "zh", // 'zh' (Traditional Chinese) | 'en'
       mode: "pattern", // 'pattern' | 'animation'
-      lang: "zh", // 'zh' | 'en' | 'both'
+      lang: "zh", // prompt output: 'zh' | 'en' | 'both'
       format: "natural", // 'natural' | 'tags'
       subject: "",
       style: ["watercolor"],
@@ -1310,11 +1471,15 @@
 
     const STORAGE_KEY = "prompt_studio_history_v1";
     const THEME_KEY = "prompt_studio_theme_v1";
+    const UILANG_KEY = "prompt_studio_uilang_v1";
 
     // =========================================================================
     // HELPERS
     // =========================================================================
     function $(id) { return document.getElementById(id); }
+    function t(key) { return I18N[state.uiLang][key]; }
+    function dispName(obj) { return state.uiLang === "en" ? (obj.nameEn || obj.name) : obj.name; }
+    function dispDesc(obj) { return state.uiLang === "en" ? (obj.descEn || obj.desc) : obj.desc; }
 
     function showToast(msg) {
       const el = $("toast");
@@ -1338,14 +1503,74 @@
       return list.find(item => item.id === id);
     }
 
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // =========================================================================
+    // STATIC UI TEXT TRANSLATION
+    // =========================================================================
+    function applyUIText() {
+      document.documentElement.lang = state.uiLang === "en" ? "en" : "zh-Hant";
+      document.title = t("pageTitle");
+      $("brandTitle").textContent = t("brandTitle");
+      $("brandSubtitle").textContent = t("brandSubtitle");
+      $("modePattern").textContent = t("modePattern");
+      $("modeAnimation").textContent = t("modeAnimation");
+      $("btnRandom").textContent = t("btnRandom");
+      $("btnReset").textContent = t("btnReset");
+      $("sec1Title").textContent = t("sec1Title");
+      $("sec1Sub").textContent = t("sec1Sub");
+      $("subjectInput").placeholder = t("subjectPlaceholder");
+      $("sec2Title").textContent = t("sec2Title");
+      $("sec2Badge").textContent = t("sec2Badge");
+      $("styleSearch").placeholder = t("styleSearchPlaceholder");
+      $("sec3Badge").textContent = t("sec3Badge");
+      $("animTitle").textContent = t("animTitle");
+      $("animBadge").textContent = t("animBadge");
+      $("lblCamera").textContent = t("lblCamera");
+      $("lblFrame").textContent = t("lblFrame");
+      $("lblMotion").textContent = t("lblMotion");
+      $("sec4Title").textContent = t("sec4Title");
+      $("sec4Sub").textContent = t("sec4Sub");
+      $("sec5Title").textContent = t("sec5Title");
+      $("sec5Badge").textContent = t("sec5Badge");
+      $("lblLighting").textContent = t("lblLighting");
+      $("lblTexture").textContent = t("lblTexture");
+      $("sec6Title").textContent = t("sec6Title");
+      $("sec6Badge").textContent = t("sec6Badge");
+      $("sec7Title").textContent = t("sec7Title");
+      $("sec7Sub").textContent = t("sec7Sub");
+      $("lblPlatform").textContent = t("lblPlatform");
+      $("lblRatio").textContent = t("lblRatio");
+      $("lblDetail").textContent = t("lblDetail");
+      $("lblNeg").textContent = t("lblNeg");
+      $("outputTitle").textContent = t("outputTitle");
+      $("outLangZh").textContent = t("outLangZh");
+      $("outLangEn").textContent = t("outLangEn");
+      $("outLangBoth").textContent = t("outLangBoth");
+      $("fmtNatural").textContent = t("fmtNatural");
+      $("fmtTags").textContent = t("fmtTags");
+      $("negLabel").textContent = t("negLabel");
+      $("btnCopy").textContent = t("btnCopy");
+      $("btnCopyMobile").textContent = t("btnCopyMobile");
+      $("btnSave").textContent = t("btnSave");
+      $("btnScrollOutput").textContent = t("btnScrollOutput");
+      $("historyTitle").textContent = t("historyTitle");
+      $("btnClearHistory").textContent = t("btnClearHistory");
+
+      $("uiLangZh").classList.toggle("active", state.uiLang === "zh");
+      $("uiLangEn").classList.toggle("active", state.uiLang === "en");
+    }
+
     // =========================================================================
     // RENDERING CONTROLS
     // =========================================================================
     function renderPresets() {
       const row = $("presetsRow");
       const list = DATA.presets[state.mode];
-      row.innerHTML = `<span class="presets-label">灵感预设：</span>` + list.map((p, i) =>
-        `<button class="preset-chip" data-preset="${i}">${p.label}</button>`
+      row.innerHTML = `<span class="presets-label">${t("presetsLabel")}</span>` + list.map((p, i) =>
+        `<button class="preset-chip" data-preset="${i}">${state.uiLang === "en" ? p.labelEn : p.label}</button>`
       ).join("");
       row.querySelectorAll(".preset-chip").forEach(btn => {
         btn.addEventListener("click", () => applyPreset(list[Number(btn.dataset.preset)]));
@@ -1353,7 +1578,7 @@
     }
 
     function applyPreset(p) {
-      state.subject = p.subject || "";
+      state.subject = state.uiLang === "en" ? (p.subjectEn || p.subject) : p.subject;
       $("subjectInput").value = state.subject;
       state.style = [...(p.style || [])];
       state.layout = p.layout || "";
@@ -1370,24 +1595,29 @@
         $("detailSlider").value = p.detail;
       }
       renderAll();
-      showToast("已载入灵感预设 ✨");
+      showToast(t("toastPreset"));
     }
 
     function renderStyles() {
       const grid = $("styleGrid");
       const q = state.styleSearch.trim().toLowerCase();
       const filtered = DATA.styles.filter(s =>
-        !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.en.toLowerCase().includes(q)
+        !q ||
+        s.name.toLowerCase().includes(q) ||
+        s.nameEn.toLowerCase().includes(q) ||
+        s.desc.toLowerCase().includes(q) ||
+        s.descEn.toLowerCase().includes(q) ||
+        s.en.toLowerCase().includes(q)
       );
       grid.innerHTML = filtered.map(s => {
         const sel = state.style.includes(s.id);
         return `
           <button class="opt-card ${sel ? "selected" : ""}" data-id="${s.id}">
             <div class="opt-top">
-              <span class="opt-name">${s.icon} ${s.name}</span>
+              <span class="opt-name">${s.icon} ${dispName(s)}</span>
               <span class="opt-check">✓</span>
             </div>
-            <span class="opt-desc">${s.desc}</span>
+            <span class="opt-desc">${dispDesc(s)}</span>
           </button>`;
       }).join("");
 
@@ -1401,7 +1631,7 @@
     }
 
     function renderLayouts() {
-      $("layoutTitle").textContent = state.mode === "animation" ? "3. 景别与镜头构图" : "3. 构图 / 图案排列方式";
+      $("layoutTitle").textContent = state.mode === "animation" ? t("sec3TitleAnim") : t("sec3TitlePattern");
       const list = DATA.layouts[state.mode];
       const grid = $("layoutGrid");
       if (state.layout && !findById(list, state.layout)) {
@@ -1412,10 +1642,10 @@
         return `
           <button class="opt-card ${sel ? "selected" : ""}" data-id="${item.id}">
             <div class="opt-top">
-              <span class="opt-name">${item.name}</span>
+              <span class="opt-name">${dispName(item)}</span>
               <span class="opt-check">✓</span>
             </div>
-            <span class="opt-desc">${item.desc}</span>
+            <span class="opt-desc">${dispDesc(item)}</span>
           </button>`;
       }).join("");
 
@@ -1436,10 +1666,10 @@
         return `
           <button class="opt-card ${sel ? "selected" : ""}" data-id="${c.id}">
             <div class="opt-top">
-              <span class="opt-name">${c.name}</span>
+              <span class="opt-name">${dispName(c)}</span>
               <span class="opt-check">✓</span>
             </div>
-            <span class="opt-desc">${c.desc}</span>
+            <span class="opt-desc">${dispDesc(c)}</span>
             <div class="swatch-row">${swatches}</div>
           </button>`;
       }).join("");
@@ -1457,7 +1687,7 @@
       const el = $(containerId);
       el.innerHTML = items.map(item => {
         const sel = isMulti ? selectedValue.includes(item.id) : selectedValue === item.id;
-        return `<button class="pill-opt ${sel ? "selected" : ""}" data-id="${item.id}">${item.name}</button>`;
+        return `<button class="pill-opt ${sel ? "selected" : ""}" data-id="${item.id}">${dispName(item)}</button>`;
       }).join("");
       el.querySelectorAll(".pill-opt").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1493,16 +1723,12 @@
       renderPills("lightingGroup", DATA.lighting, state.lighting, true, id => toggleInArray(state.lighting, id, 2));
       renderPills("textureGroup", DATA.texture, state.texture, true, id => toggleInArray(state.texture, id, 2));
       renderPills("moodGroup", DATA.mood, state.mood, true, id => toggleInArray(state.mood, id, 3));
-      renderPills("platformGroup", DATA.platforms, state.platform, false, id => {
-        state.platform = id;
-      });
-      renderPills("ratioGroup", DATA.ratios, state.ratio, false, id => {
-        state.ratio = id;
-      });
+      renderPills("platformGroup", DATA.platforms, state.platform, false, id => { state.platform = id; });
+      renderPills("ratioGroup", DATA.ratios, state.ratio, false, id => { state.ratio = id; });
       renderPills("negativeGroup", DATA.negatives, state.negative, true, id => toggleInArray(state.negative, id));
 
       const detailObj = DATA.detailLevels[state.detail - 1];
-      $("detailVal").textContent = detailObj.label;
+      $("detailVal").textContent = state.uiLang === "en" ? detailObj.labelEn : detailObj.label;
       $("detailSlider").value = state.detail;
     }
 
@@ -1527,27 +1753,27 @@
       let enParts = [];
 
       if (state.format === "natural") {
-        // ---- Chinese Natural ----
-        const typeZh = state.mode === "animation" ? "一段动画视觉" : "一幅图案与视觉插画";
+        // ---- Traditional Chinese Natural ----
+        const typeZh = state.mode === "animation" ? "一段動畫視覺" : "一幅圖案與視覺插畫";
         let introZh = subject ? `${typeZh}：${subject}` : `${typeZh}`;
-        if (styles.length) introZh += `，采用${styles.map(s => s.name).join("融合")}风格`;
+        if (styles.length) introZh += `，採用${styles.map(s => s.name).join("融合")}風格`;
         zhParts.push(introZh);
 
         if (layout) zhParts.push(`${layout.name}（${layout.desc}）`);
-        if (color) zhParts.push(`配色为${color.name}`);
-        if (lighting.length) zhParts.push(`光影表现为${lighting.map(x => x.name).join("、")}`);
-        if (texture.length) zhParts.push(`质感为${texture.map(x => x.name).join("、")}`);
-        if (mood.length) zhParts.push(`整体氛围${mood.map(x => x.name).join("、")}`);
+        if (color) zhParts.push(`配色為${color.name}`);
+        if (lighting.length) zhParts.push(`光影表現為${lighting.map(x => x.name).join("、")}`);
+        if (texture.length) zhParts.push(`質感為${texture.map(x => x.name).join("、")}`);
+        if (mood.length) zhParts.push(`整體氛圍${mood.map(x => x.name).join("、")}`);
         if (state.mode === "animation") {
           const animBits = [];
-          if (camera) animBits.push(`镜头采用${camera.name}`);
-          if (motion.length) animBits.push(`画面动态包含${motion.map(x => x.name).join("、")}`);
-          if (frame) animBits.push(`节奏呈${frame.name}`);
+          if (camera) animBits.push(`鏡頭採用${camera.name}`);
+          if (motion.length) animBits.push(`畫面動態包含${motion.map(x => x.name).join("、")}`);
+          if (frame) animBits.push(`節奏呈${frame.name}`);
           if (animBits.length) zhParts.push(animBits.join("，"));
         }
         if (detail) zhParts.push(detail.zh);
-        if (state.platform === "svg") zhParts.push("适合导出为干净的矢量图形与色块边缘");
-        if (state.ratio) zhParts.push(`画幅比例 ${state.ratio}`);
+        if (state.platform === "svg") zhParts.push("適合匯出為乾淨的向量圖形與色塊邊緣");
+        if (state.ratio) zhParts.push(`畫幅比例 ${state.ratio}`);
 
         // ---- English Natural ----
         const typeEn = state.mode === "animation" ? "An animated scene of" : "A visual illustration / pattern of";
@@ -1580,22 +1806,19 @@
         if (frame) { zhParts.push(frame.name); enParts.push(frame.en); }
         motion.forEach(x => { zhParts.push(x.name); enParts.push(x.en); });
         if (detail) { zhParts.push(detail.label); enParts.push(detail.en); }
-        if (state.platform === "svg") { zhParts.push("矢量图形"); enParts.push("clean SVG vector art"); }
+        if (state.platform === "svg") { zhParts.push("向量圖形"); enParts.push("clean SVG vector art"); }
       }
 
       const sepZh = state.format === "natural" ? "，" : ", ";
-      const sepEn = ", ";
       let zhText = zhParts.join(sepZh) + (state.format === "natural" && zhParts.length ? "。" : "");
-      let enText = enParts.join(sepEn);
+      let enText = enParts.join(", ");
 
-      // Platform flags (mainly appended to English / MJ)
-      let flags = "";
       if (state.platform === "midjourney") {
         const sVal = [50, 120, 250, 450, 700][state.detail - 1];
         const flagArr = [`--ar ${state.ratio}`, `--s ${sVal}`];
         if (state.mode === "pattern" && state.layout === "seamless-tile") flagArr.push("--tile");
         if (negs.length) flagArr.push(`--no ${negs.map(n => n.en.split(",")[0].trim()).join(", ")}`);
-        flags = " " + flagArr.join(" ");
+        const flags = " " + flagArr.join(" ");
         enText += flags;
         zhText += flags;
       } else if (state.format === "tags" && state.ratio) {
@@ -1613,7 +1836,7 @@
       let out = "";
       if (state.lang === "zh") out = data.zhText;
       else if (state.lang === "en") out = data.enText;
-      else out = `【中文】\n${data.zhText}\n\n【English】\n${data.enText}`;
+      else out = `【繁中】\n${data.zhText}\n\n【English】\n${data.enText}`;
 
       if (data.hasNeg && state.platform !== "midjourney") {
         const negStr = state.lang === "zh" ? data.negZh : state.lang === "en" ? data.negEn : `${data.negZh} / ${data.negEn}`;
@@ -1626,40 +1849,40 @@
       const pills = [];
       state.style.forEach(id => {
         const o = findById(DATA.styles, id);
-        if (o) pills.push({ label: o.name, remove: () => { state.style = state.style.filter(x => x !== id); renderStyles(); } });
+        if (o) pills.push({ label: dispName(o), remove: () => { state.style = state.style.filter(x => x !== id); renderStyles(); } });
       });
       if (state.layout) {
         const o = findById(DATA.layouts[state.mode], state.layout);
-        if (o) pills.push({ label: o.name, remove: () => { state.layout = ""; renderLayouts(); } });
+        if (o) pills.push({ label: dispName(o), remove: () => { state.layout = ""; renderLayouts(); } });
       }
       if (state.color) {
         const o = findById(DATA.colors, state.color);
-        if (o) pills.push({ label: o.name, remove: () => { state.color = ""; renderColors(); } });
+        if (o) pills.push({ label: dispName(o), remove: () => { state.color = ""; renderColors(); } });
       }
       state.lighting.forEach(id => {
         const o = findById(DATA.lighting, id);
-        if (o) pills.push({ label: o.name, remove: () => { state.lighting = state.lighting.filter(x => x !== id); renderParams(); } });
+        if (o) pills.push({ label: dispName(o), remove: () => { state.lighting = state.lighting.filter(x => x !== id); renderParams(); } });
       });
       state.texture.forEach(id => {
         const o = findById(DATA.texture, id);
-        if (o) pills.push({ label: o.name, remove: () => { state.texture = state.texture.filter(x => x !== id); renderParams(); } });
+        if (o) pills.push({ label: dispName(o), remove: () => { state.texture = state.texture.filter(x => x !== id); renderParams(); } });
       });
       state.mood.forEach(id => {
         const o = findById(DATA.mood, id);
-        if (o) pills.push({ label: o.name, remove: () => { state.mood = state.mood.filter(x => x !== id); renderParams(); } });
+        if (o) pills.push({ label: dispName(o), remove: () => { state.mood = state.mood.filter(x => x !== id); renderParams(); } });
       });
       if (state.mode === "animation") {
         if (state.camera) {
           const o = findById(DATA.camera, state.camera);
-          if (o) pills.push({ label: o.name, remove: () => { state.camera = ""; renderAnimCard(); } });
+          if (o) pills.push({ label: dispName(o), remove: () => { state.camera = ""; renderAnimCard(); } });
         }
         if (state.frame) {
           const o = findById(DATA.frame, state.frame);
-          if (o) pills.push({ label: o.name, remove: () => { state.frame = ""; renderAnimCard(); } });
+          if (o) pills.push({ label: dispName(o), remove: () => { state.frame = ""; renderAnimCard(); } });
         }
         state.motion.forEach(id => {
           const o = findById(DATA.motion, id);
-          if (o) pills.push({ label: o.name, remove: () => { state.motion = state.motion.filter(x => x !== id); renderAnimCard(); } });
+          if (o) pills.push({ label: dispName(o), remove: () => { state.motion = state.motion.filter(x => x !== id); renderAnimCard(); } });
         });
       }
       return pills;
@@ -1667,12 +1890,12 @@
 
     function renderOutput() {
       const pills = getSelectedPills();
-      $("selectionCount").textContent = `已选 ${pills.length} 项`;
-      $("mobileSummary").textContent = `${state.mode === "animation" ? "动画" : "图案"} · 已选 ${pills.length} 项`;
+      $("selectionCount").textContent = t("selectedCount")(pills.length);
+      $("mobileSummary").textContent = t("mobileSummary")(state.mode, pills.length);
 
       const tagsEl = $("selectedTags");
       tagsEl.innerHTML = pills.map((p, idx) =>
-        `<span class="selected-pill">${p.label}<button data-idx="${idx}" title="移除">×</button></span>`
+        `<span class="selected-pill">${escapeHtml(p.label)}<button data-idx="${idx}" title="Remove">×</button></span>`
       ).join("");
       tagsEl.querySelectorAll("button").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1688,7 +1911,7 @@
       } else if (state.lang === "en") {
         box.textContent = data.enText;
       } else {
-        box.innerHTML = `<span class="prompt-label">中文 Prompt</span><div>${escapeHtml(data.zhText)}</div><hr class="prompt-divider" /><span class="prompt-label">English Prompt</span><div>${escapeHtml(data.enText)}</div>`;
+        box.innerHTML = `<span class="prompt-label">${t("promptLabelZh")}</span><div>${escapeHtml(data.zhText)}</div><hr class="prompt-divider" /><span class="prompt-label">${t("promptLabelEn")}</span><div>${escapeHtml(data.enText)}</div>`;
       }
 
       const negPreview = $("negPreview");
@@ -1700,22 +1923,17 @@
       }
 
       const platObj = findById(DATA.platforms, state.platform);
-      $("platformTip").innerHTML = `<span>💡</span><span><strong>${platObj.name}：</strong>${platObj.tip}</span>`;
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      const tipStr = state.uiLang === "en" ? platObj.tipEn : platObj.tip;
+      const platName = dispName(platObj);
+      $("platformTip").innerHTML = `<span>💡</span><span><strong>${platName}：</strong>${tipStr}</span>`;
     }
 
     // =========================================================================
     // HISTORY / FAVORITES
     // =========================================================================
     function loadHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
     }
 
     function saveHistory(list) {
@@ -1726,27 +1944,24 @@
       const list = loadHistory();
       const el = $("historyList");
       if (!list.length) {
-        el.innerHTML = `<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px 0;">暂无收藏，点击上方「⭐ 收藏」保存喜欢的组合</div>`;
+        el.innerHTML = `<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px 0;">${t("historyEmpty")}</div>`;
         return;
       }
       el.innerHTML = list.map((item, idx) => `
         <div class="history-item">
           <div class="history-text">${escapeHtml(item.text)}</div>
           <div class="history-meta">
-            <span>${item.mode === "animation" ? "🎬 动画" : "🎨 图案"} · ${item.time}</span>
+            <span>${item.mode === "animation" ? t("modeTagAnim") : t("modeTagPattern")} · ${item.time}</span>
             <div class="history-btns">
-              <button class="link-btn" data-copy="${idx}">复制</button>
-              <button class="link-btn danger" data-del="${idx}">删除</button>
+              <button class="link-btn" data-copy="${idx}">${t("historyCopy")}</button>
+              <button class="link-btn danger" data-del="${idx}">${t("historyDel")}</button>
             </div>
           </div>
         </div>
       `).join("");
 
       el.querySelectorAll("[data-copy]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const item = list[Number(btn.dataset.copy)];
-          copyText(item.text);
-        });
+        btn.addEventListener("click", () => copyText(list[Number(btn.dataset.copy)].text));
       });
       el.querySelectorAll("[data-del]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1759,7 +1974,7 @@
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("已复制到剪贴板！✓")).catch(() => fallbackCopy(text));
+        navigator.clipboard.writeText(text).then(() => showToast(t("toastCopied"))).catch(() => fallbackCopy(text));
       } else {
         fallbackCopy(text);
       }
@@ -1772,19 +1987,16 @@
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      showToast("已复制到剪贴板！✓");
+      showToast(t("toastCopied"));
     }
 
     // =========================================================================
     // RANDOMIZE & RESET
     // =========================================================================
-    function pickRandom(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
     function randomize() {
-      const style1 = pickRandom(DATA.styles);
-      state.style = [style1.id];
+      state.style = [pickRandom(DATA.styles).id];
       state.layout = pickRandom(DATA.layouts[state.mode]).id;
       state.color = pickRandom(DATA.colors).id;
       state.lighting = [pickRandom(DATA.lighting).id];
@@ -1797,7 +2009,7 @@
         state.motion = [pickRandom(DATA.motion).id];
       }
       renderAll();
-      showToast("已为你随机搭配一套风格 🎲");
+      showToast(t("toastRandom"));
     }
 
     function resetAll() {
@@ -1814,10 +2026,11 @@
       state.motion = [];
       state.detail = 3;
       renderAll();
-      showToast("已清空所有设定");
+      showToast(t("toastReset"));
     }
 
     function renderAll() {
+      applyUIText();
       renderPresets();
       renderStyles();
       renderLayouts();
@@ -1825,11 +2038,20 @@
       renderColors();
       renderParams();
       renderOutput();
+      renderHistory();
     }
 
     // =========================================================================
     // EVENT BINDINGS
     // =========================================================================
+    function setUILang(lang) {
+      state.uiLang = lang === "en" ? "en" : "zh";
+      localStorage.setItem(UILANG_KEY, state.uiLang);
+      renderAll();
+    }
+    $("uiLangZh").addEventListener("click", () => setUILang("zh"));
+    $("uiLangEn").addEventListener("click", () => setUILang("en"));
+
     $("modePattern").addEventListener("click", () => {
       state.mode = "pattern";
       $("modePattern").classList.add("active");
@@ -1858,7 +2080,8 @@
 
     $("detailSlider").addEventListener("input", e => {
       state.detail = Number(e.target.value);
-      $("detailVal").textContent = DATA.detailLevels[state.detail - 1].label;
+      const d = DATA.detailLevels[state.detail - 1];
+      $("detailVal").textContent = state.uiLang === "en" ? d.labelEn : d.label;
       renderOutput();
     });
 
@@ -1882,9 +2105,7 @@
     $("btnReset").addEventListener("click", resetAll);
     $("btnCopy").addEventListener("click", () => copyText(getPlainCopyText()));
     $("btnCopyMobile").addEventListener("click", () => copyText(getPlainCopyText()));
-    $("btnScrollOutput").addEventListener("click", () => {
-      $("outputPanel").scrollIntoView({ behavior: "smooth" });
-    });
+    $("btnScrollOutput").addEventListener("click", () => $("outputPanel").scrollIntoView({ behavior: "smooth" }));
 
     $("btnSave").addEventListener("click", () => {
       const text = getPlainCopyText();
@@ -1894,7 +2115,7 @@
       list.unshift({ text, mode: state.mode, time });
       saveHistory(list);
       renderHistory();
-      showToast("已保存到收藏夹 ⭐");
+      showToast(t("toastSaved"));
     });
 
     $("btnClearHistory").addEventListener("click", () => {
@@ -1902,7 +2123,6 @@
       renderHistory();
     });
 
-    // Theme toggle
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       $("btnTheme").textContent = theme === "dark" ? "☀️" : "🌙";
@@ -1913,10 +2133,10 @@
       applyTheme(next);
     });
 
-    // Init
+    // Init (default to Traditional Chinese unless user explicitly chose EN before)
+    state.uiLang = localStorage.getItem(UILANG_KEY) || "zh";
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
     renderAll();
-    renderHistory();
   </script>
 </body>
 </html>
