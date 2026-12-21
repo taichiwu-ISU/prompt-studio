@@ -931,8 +931,8 @@
           <div>
             <span class="param-label" id="lblDetail">細節豐富度</span>
             <div class="slider-row">
-              <input type="range" id="detailSlider" min="1" max="5" step="1" value="3" />
-              <span class="slider-val" id="detailVal">適中均衡</span>
+              <input type="range" id="detailSlider" min="0" max="5" step="1" value="0" />
+              <span class="slider-val" id="detailVal">不指定</span>
             </div>
           </div>
           <div>
@@ -1071,6 +1071,9 @@
         promptLabelZh: "繁中 Prompt",
         promptLabelEn: "English Prompt",
         promptLabelJa: "日本語 Prompt",
+        unspecified: "不指定",
+        unspecifiedDesc: "不在 Prompt 中加入此項目",
+        emptyPromptHint: "目前各項皆為「不指定」。請輸入主題或點選上方風格設定。",
         modeTagAnim: "🎬 動畫",
         modeTagPattern: "🎨 圖案"
       },
@@ -1138,6 +1141,9 @@
         promptLabelZh: "Traditional Chinese Prompt",
         promptLabelEn: "English Prompt",
         promptLabelJa: "Japanese Prompt",
+        unspecified: "Unspecified",
+        unspecifiedDesc: "Do not include this setting in the prompt",
+        emptyPromptHint: "Everything is currently Unspecified. Enter a subject or pick any option above.",
         modeTagAnim: "🎬 Animation",
         modeTagPattern: "🎨 Pattern"
       },
@@ -1205,6 +1211,9 @@
         promptLabelZh: "繁體中文 Prompt",
         promptLabelEn: "English Prompt",
         promptLabelJa: "日本語 Prompt",
+        unspecified: "指定なし",
+        unspecifiedDesc: "この項目をプロンプトに含めません",
+        emptyPromptHint: "現在はすべて「指定なし」です。テーマを入力するか、上の設定を選択してください。",
         modeTagAnim: "🎬 アニメ",
         modeTagPattern: "🎨 模様"
       }
@@ -1519,6 +1528,7 @@
       ],
 
       detailLevels: [
+        { val: 0, label: "不指定", labelEn: "Unspecified", labelJa: "指定なし", zh: "", ja: "", en: "" },
         { val: 1, label: "極簡純粹", labelEn: "Minimal", labelJa: "ミニマル", zh: "極簡留白、概括抽象", ja: "極めてミニマルでシンプルな造形", en: "ultra-minimalist, clean simple shapes" },
         { val: 2, label: "清爽簡潔", labelEn: "Clean", labelJa: "すっきり", zh: "層次清晰、適度簡化", ja: "すっきりと整理された構成", en: "clean and simplified composition" },
         { val: 3, label: "適中均衡", labelEn: "Balanced", labelJa: "バランス", zh: "細節豐富度適中、視覺均衡", ja: "ほどよい描き込み量と均衡", en: "balanced level of detail" },
@@ -1539,24 +1549,24 @@
     // STATE
     // =========================================================================
     const state = {
-      uiLang: "zh", // 'zh' (Traditional Chinese) | 'en'
+      uiLang: "zh", // 'zh' (Traditional Chinese) | 'en' | 'ja'
       mode: "pattern", // 'pattern' | 'animation'
-      lang: "zh", // prompt output: 'zh' | 'en' | 'both'
+      lang: "zh", // prompt output: 'zh' | 'en' | 'ja' | 'both'
       format: "natural", // 'natural' | 'tags'
       subject: "",
-      style: ["watercolor"],
-      layout: "seamless-tile",
-      color: "sage-cream",
-      lighting: ["soft-flat"],
-      texture: ["paper-grain"],
-      mood: ["healing"],
-      camera: "slow-pan",
-      frame: "cinema-24",
-      motion: ["wind-breeze", "loop"],
-      platform: "general",
-      ratio: "1:1",
-      detail: 3,
-      negative: ["text", "blur"],
+      style: [],
+      layout: "",
+      color: "",
+      lighting: [],
+      texture: [],
+      mood: [],
+      camera: "",
+      frame: "",
+      motion: [],
+      platform: "",
+      ratio: "",
+      detail: 0,
+      negative: [],
       styleSearch: ""
     };
 
@@ -1718,7 +1728,15 @@
         (s.descJa && s.descJa.toLowerCase().includes(q)) ||
         s.en.toLowerCase().includes(q)
       );
-      grid.innerHTML = filtered.map(s => {
+      const noneCard = `
+        <button class="opt-card ${state.style.length === 0 ? "selected" : ""}" data-id="">
+          <div class="opt-top">
+            <span class="opt-name">⊘ ${t("unspecified")}</span>
+            <span class="opt-check">✓</span>
+          </div>
+          <span class="opt-desc">${t("unspecifiedDesc")}</span>
+        </button>`;
+      grid.innerHTML = noneCard + filtered.map(s => {
         const sel = state.style.includes(s.id);
         return `
           <button class="opt-card ${sel ? "selected" : ""}" data-id="${s.id}">
@@ -1732,7 +1750,12 @@
 
       grid.querySelectorAll(".opt-card").forEach(btn => {
         btn.addEventListener("click", () => {
-          toggleInArray(state.style, btn.dataset.id, 3);
+          const id = btn.dataset.id;
+          if (!id) {
+            state.style = [];
+          } else {
+            toggleInArray(state.style, id, 3);
+          }
           renderStyles();
           renderOutput();
         });
@@ -1744,9 +1767,17 @@
       const list = DATA.layouts[state.mode];
       const grid = $("layoutGrid");
       if (state.layout && !findById(list, state.layout)) {
-        state.layout = list[0].id;
+        state.layout = "";
       }
-      grid.innerHTML = list.map(item => {
+      const noneCard = `
+        <button class="opt-card ${state.layout === "" ? "selected" : ""}" data-id="">
+          <div class="opt-top">
+            <span class="opt-name">⊘ ${t("unspecified")}</span>
+            <span class="opt-check">✓</span>
+          </div>
+          <span class="opt-desc">${t("unspecifiedDesc")}</span>
+        </button>`;
+      grid.innerHTML = noneCard + list.map(item => {
         const sel = state.layout === item.id;
         return `
           <button class="opt-card ${sel ? "selected" : ""}" data-id="${item.id}">
@@ -1760,7 +1791,8 @@
 
       grid.querySelectorAll(".opt-card").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.layout = state.layout === btn.dataset.id ? "" : btn.dataset.id;
+          const id = btn.dataset.id;
+          state.layout = !id ? "" : (state.layout === id ? "" : id);
           renderLayouts();
           renderOutput();
         });
@@ -1769,7 +1801,15 @@
 
     function renderColors() {
       const grid = $("colorGrid");
-      grid.innerHTML = DATA.colors.map(c => {
+      const noneCard = `
+        <button class="opt-card ${state.color === "" ? "selected" : ""}" data-id="">
+          <div class="opt-top">
+            <span class="opt-name">⊘ ${t("unspecified")}</span>
+            <span class="opt-check">✓</span>
+          </div>
+          <span class="opt-desc">${t("unspecifiedDesc")}</span>
+        </button>`;
+      grid.innerHTML = noneCard + DATA.colors.map(c => {
         const sel = state.color === c.id;
         const swatches = c.swatches.map(hex => `<span class="swatch-dot" style="background:${hex}"></span>`).join("");
         return `
@@ -1785,7 +1825,8 @@
 
       grid.querySelectorAll(".opt-card").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.color = state.color === btn.dataset.id ? "" : btn.dataset.id;
+          const id = btn.dataset.id;
+          state.color = !id ? "" : (state.color === id ? "" : id);
           renderColors();
           renderOutput();
         });
@@ -1794,7 +1835,9 @@
 
     function renderPills(containerId, items, selectedValue, isMulti, onChange) {
       const el = $(containerId);
-      el.innerHTML = items.map(item => {
+      const isNone = isMulti ? selectedValue.length === 0 : !selectedValue;
+      const noneBtn = `<button class="pill-opt ${isNone ? "selected" : ""}" data-id="">${t("unspecified")}</button>`;
+      el.innerHTML = noneBtn + items.map(item => {
         const sel = isMulti ? selectedValue.includes(item.id) : selectedValue === item.id;
         return `<button class="pill-opt ${sel ? "selected" : ""}" data-id="${item.id}">${dispName(item)}</button>`;
       }).join("");
@@ -1818,25 +1861,42 @@
     function renderAnimCard() {
       $("animCard").classList.toggle("hidden", state.mode !== "animation");
       renderPills("cameraGroup", DATA.camera, state.camera, false, id => {
-        state.camera = state.camera === id ? "" : id;
+        state.camera = !id ? "" : (state.camera === id ? "" : id);
       });
       renderPills("frameGroup", DATA.frame, state.frame, false, id => {
-        state.frame = state.frame === id ? "" : id;
+        state.frame = !id ? "" : (state.frame === id ? "" : id);
       });
       renderPills("motionGroup", DATA.motion, state.motion, true, id => {
-        toggleInArray(state.motion, id);
+        if (!id) state.motion.length = 0;
+        else toggleInArray(state.motion, id);
       });
     }
 
     function renderParams() {
-      renderPills("lightingGroup", DATA.lighting, state.lighting, true, id => toggleInArray(state.lighting, id, 2));
-      renderPills("textureGroup", DATA.texture, state.texture, true, id => toggleInArray(state.texture, id, 2));
-      renderPills("moodGroup", DATA.mood, state.mood, true, id => toggleInArray(state.mood, id, 3));
-      renderPills("platformGroup", DATA.platforms, state.platform, false, id => { state.platform = id; });
-      renderPills("ratioGroup", DATA.ratios, state.ratio, false, id => { state.ratio = id; });
-      renderPills("negativeGroup", DATA.negatives, state.negative, true, id => toggleInArray(state.negative, id));
+      renderPills("lightingGroup", DATA.lighting, state.lighting, true, id => {
+        if (!id) state.lighting.length = 0;
+        else toggleInArray(state.lighting, id, 2);
+      });
+      renderPills("textureGroup", DATA.texture, state.texture, true, id => {
+        if (!id) state.texture.length = 0;
+        else toggleInArray(state.texture, id, 2);
+      });
+      renderPills("moodGroup", DATA.mood, state.mood, true, id => {
+        if (!id) state.mood.length = 0;
+        else toggleInArray(state.mood, id, 3);
+      });
+      renderPills("platformGroup", DATA.platforms, state.platform, false, id => {
+        state.platform = !id ? "" : id;
+      });
+      renderPills("ratioGroup", DATA.ratios, state.ratio, false, id => {
+        state.ratio = !id ? "" : id;
+      });
+      renderPills("negativeGroup", DATA.negatives, state.negative, true, id => {
+        if (!id) state.negative.length = 0;
+        else toggleInArray(state.negative, id);
+      });
 
-      const detailObj = DATA.detailLevels[state.detail - 1];
+      const detailObj = DATA.detailLevels[state.detail] || DATA.detailLevels[0];
       $("detailVal").textContent = dispDetail(detailObj);
       $("detailSlider").value = state.detail;
     }
@@ -1854,9 +1914,13 @@
       const camera = state.mode === "animation" ? findById(DATA.camera, state.camera) : null;
       const frame = state.mode === "animation" ? findById(DATA.frame, state.frame) : null;
       const motion = state.mode === "animation" ? state.motion.map(id => findById(DATA.motion, id)).filter(Boolean) : [];
-      const detail = DATA.detailLevels[state.detail - 1];
+      const detail = state.detail > 0 ? DATA.detailLevels[state.detail] : null;
       const negs = state.negative.map(id => findById(DATA.negatives, id)).filter(Boolean);
       const subject = state.subject.trim();
+      const hasAny = Boolean(
+        subject || styles.length || layout || color || lighting.length || texture.length ||
+        mood.length || camera || frame || motion.length || detail || state.ratio || state.platform
+      );
 
       let zhParts = [];
       let enParts = [];
@@ -1948,14 +2012,18 @@
       let enText = enParts.join(", ");
 
       if (state.platform === "midjourney") {
-        const sVal = [50, 120, 250, 450, 700][state.detail - 1];
-        const flagArr = [`--ar ${state.ratio}`, `--s ${sVal}`];
+        const sVal = [0, 50, 120, 250, 450, 700][state.detail] || 250;
+        const flagArr = [];
+        if (state.ratio) flagArr.push(`--ar ${state.ratio}`);
+        if (state.detail > 0) flagArr.push(`--s ${sVal}`);
         if (state.mode === "pattern" && state.layout === "seamless-tile") flagArr.push("--tile");
         if (negs.length) flagArr.push(`--no ${negs.map(n => n.en.split(",")[0].trim()).join(", ")}`);
-        const flags = " " + flagArr.join(" ");
-        enText += flags;
-        zhText += flags;
-        jaText += flags;
+        if (flagArr.length) {
+          const flags = " " + flagArr.join(" ");
+          enText += flags;
+          zhText += flags;
+          jaText += flags;
+        }
       } else if (state.format === "tags" && state.ratio) {
         enText += `, aspect ratio ${state.ratio}`;
       }
@@ -1964,7 +2032,12 @@
       const negJa = negs.map(n => n.ja).join("、");
       const negEn = negs.map(n => n.en).join(", ");
 
-      return { zhText, jaText, enText, negZh, negJa, negEn, hasNeg: negs.length > 0 };
+      if (!hasAny) {
+        const hint = t("emptyPromptHint");
+        return { zhText: hint, jaText: hint, enText: hint, negZh, negJa, negEn, hasNeg: negs.length > 0, isEmpty: true };
+      }
+
+      return { zhText, jaText, enText, negZh, negJa, negEn, hasNeg: negs.length > 0, isEmpty: false };
     }
 
     function getPlainCopyText() {
@@ -2062,9 +2135,13 @@
       }
 
       const platObj = findById(DATA.platforms, state.platform);
-      const tipStr = state.uiLang === "en" ? platObj.tipEn : (state.uiLang === "ja" ? platObj.tipJa : platObj.tip);
-      const platName = dispName(platObj);
-      $("platformTip").innerHTML = `<span>💡</span><span><strong>${platName}：</strong>${tipStr}</span>`;
+      if (platObj) {
+        const tipStr = state.uiLang === "en" ? platObj.tipEn : (state.uiLang === "ja" ? platObj.tipJa : platObj.tip);
+        const platName = dispName(platObj);
+        $("platformTip").innerHTML = `<span>💡</span><span><strong>${platName}：</strong>${tipStr}</span>`;
+      } else {
+        $("platformTip").innerHTML = "";
+      }
     }
 
     // =========================================================================
@@ -2163,7 +2240,10 @@
       state.camera = "";
       state.frame = "";
       state.motion = [];
-      state.detail = 3;
+      state.platform = "";
+      state.ratio = "";
+      state.negative = [];
+      state.detail = 0;
       renderAll();
       showToast(t("toastReset"));
     }
@@ -2220,7 +2300,7 @@
 
     $("detailSlider").addEventListener("input", e => {
       state.detail = Number(e.target.value);
-      const d = DATA.detailLevels[state.detail - 1];
+      const d = DATA.detailLevels[state.detail] || DATA.detailLevels[0];
       $("detailVal").textContent = dispDetail(d);
       renderOutput();
     });
